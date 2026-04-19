@@ -1,0 +1,70 @@
+{% extends 'list.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+
+{% block columns %}
+    <tr>
+        <th scope="col"> Tipo</th>
+        <th scope="col"><i class="far fa-dot-circle"></i> Nombre</th>
+        <th scope="col"><i class="fa fa-user-tie"></i> Creado por</th>
+        <th scope="col"><i class="fa fa-calendar-check"></i> El día</th>
+        <th scope="col"><i class="fas fa-list-ol"></i> Bloques Habilitados</th>
+        <th scope="col">Detalle</th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block buttons_list %}
+    <a href="{{ create_url }}" class="btn btn-primary btn-flat">
+        <i class="fas fa-plus-circle"></i> Crear Criterio
+    </a>
+    <a href="{{ list_url }}" class="btn btn-success btn-flat">
+        <i class="fas fa-sync-alt"></i> Actualizar
+    </a>
+{% endblock %}
+
+<!-- Modal -->
+<div class="modal fade" id="myModalCriterio" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true">
+    <form id="frmClient" enctype="multipart/form-data" method="post">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">
+                        <b><i class="fas fa-user-plus"></i> Nuevo Criterio</b>
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    {% for field in frmClient.visible_fields %}
+                        <div class="form-group">
+                            <label for="">{{ field.label }}:</label>
+                            {{ field|add_class:'form-control'|attr:'autocomplete:off' }}
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary btn-block btn-flat">
+                        <i class="fas fa-save"></i> Guardar Cliente
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% block javascript %}
+    <script>
+         $(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+         });
+    </script>
+    <script src="{% static 'criterio/js/list.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'form.html' %}
+
+{% block form_fields %}
+
+    <div class="row">
+        <div class="col-sm-10 offset-sm-1 col-xs-12">
+            <label>{{ form.rit_lectura.label }}:</label>
+        </div>
+        <div class="col-xl-1 col-lg-1 col-lg-2 col-md-2 col-sm-2 col-3 offset-sm-1">
+            <div class="form-group">
+                {{ form.rit_lectura.0 }}
+            </div>
+        </div>
+        <div class="col-xl-1 col-lg-2 col-md-2 col-sm-2 col-3">
+            <div class="form-group">
+                {{ form.rit_lectura.1 }}
+            </div>
+        </div>
+        <div class="col-xl-1 col-lg-2 col-md-2 col-sm-3 col-3">
+            <div class="form-group">
+                {{ form.rit_lectura.2 }}
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 col-sm-10 col-xs-12 offset-sm-1">
+            <div class="form-group">
+                <label>{{ form.fecha_veredicto.label }}:</label>
+                {{ form.fecha_veredicto }}
+            </div>
+        </div>
+        <div class=" col-md-4 col-sm-10 col-xs-12 offset-sm-1 offset-md-1">
+            <div class="form-group">
+                <label>{{ form.sala_veredicto.label }}:</label>
+                {{ form.sala_veredicto }}
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 col-sm-10 col-xs-12 offset-sm-1">
+            <div class="form-group">
+                <label>{{ form.lectura_programada.label }}:</label>
+                {{ form.lectura_programada }}
+            </div>
+        </div>
+        <div class=" col-md-4 col-sm-10 col-xs-12 offset-sm-1 offset-md-1">
+            <div class="form-group">
+                <label>{{ form.sala_programada.label }}:</label>
+                {{ form.sala_programada }}
+            </div>
+        </div>
+    </div>
+    <div class="row">
+          <div class=" col-md-4 col-sm-10 col-xs-12 offset-sm-1 offset-md-1">
+            <div class="form-group">
+                <label>{{ form.hora_programada.label }}:</label>
+                {{ form.hora_programada }}
+            </div>
+        </div>
+        <div class=" col-md-4 col-sm-10 col-xs-12 offset-sm-1 offset-md-1">
+            <div class="form-group">
+                <label>{{ form.user_juez.label }}:</label>
+                {{ form.user_juez }}
+            </div>
+        </div>
+    </div>
+        <script>
+            let feriados = {{ feriados|safe }}
+            var format_Date = "dd/mm/yyyy";
+            var today = moment().format('DD/MM/YYYY');
+
+            new GijgoDatePicker(document.getElementById("fecha_veredicto"), {
+                uiLibrary: 'bootstrap4',
+                iconsLibrary: 'fontawesome',
+                locale: 'es-es', // español
+                format: format_Date,
+                calendarWeeks: false,
+                disableDaysOfWeek: [0, 6],
+                weekStartDay: 1,
+                showOtherMonths: false,
+                selectOtherMonths: true,
+                modal: true,
+                header: true, // muestra el encabezado
+                footer: false,
+                value: today, // establece la fecha de hoy
+                disableDates: feriados,
+                minDate: moment().subtract(15, 'd').format('DD/MM/YYYY'),
+                maxDate: function () {
+                    return $('#lectura_programada').val();
+                }
+            });
+
+
+           new GijgoDatePicker( document.getElementById("lectura_programada"),{
+                uiLibrary: 'bootstrap4',
+                iconsLibrary: 'fontawesome',
+                locale: 'es-es', // español
+                format: format_Date,
+                calendarWeeks: false,
+                disableDaysOfWeek: [0, 6],
+                weekStartDay: 1,
+                showOtherMonths: false,
+                selectOtherMonths: true,
+                modal: true,
+                header: true, // muestra el encabezado
+                footer: false,
+                value: today, // establece la fecha de hoy
+                disableDates: feriados,
+                maxDate: moment().add(30, 'd').format('DD/MM/YYYY'),
+                minDate: function () {
+                    return $('#fecha_veredicto').val();
+                }
+            });
+    </script>
+
+{% endblock %}
+

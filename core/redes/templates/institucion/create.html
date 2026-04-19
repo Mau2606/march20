@@ -1,0 +1,182 @@
+{% extends 'form.html' %}
+{% load static %}
+{% block head_form %}
+    <link rel="stylesheet" href="{% static 'lib/select2-4.0.13/css/select2.min.css' %}">
+    <link rel="stylesheet" href="{% static 'lib/select2-4.0.13/css/select2-bootstrap4.min.css' %}">
+    <script src="{% static 'lib/select2-4.0.13/js/select2.min.js' %}"></script>
+    <script src="{% static 'lib/select2-4.0.13/js/i18n/es.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'lib/jquery-ui-1.12.1/jquery-ui.css' %}">
+    <script src="{% static 'lib/jquery-ui-1.12.1/jquery-ui.js' %}"></script>
+    <!-- bootstrap switch -->
+    <link rel="stylesheet" href="{% static 'lib/bootstrap4-toggle/css/bootstrap4-toggle.min.css' %}">
+    <script src="{% static 'lib/bootstrap4-toggle/js/bootstrap4-toggle.min.js' %}"></script>
+
+
+{% endblock %}
+
+{% block form_fields %}
+
+    <div class="row d-flex flex-wrap">
+        <small class="form-text text-muted w-100 text-right">(*) obligatorio</small>
+    </div>
+    <div class="row d-flex flex-wrap">
+        <input type="hidden" name="id" value="0">
+        <div class="col-xs-12 col-sm-8">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.nombre.label }} (*):</label>
+                {{ form.nombre }}
+                <small class="form-text text-muted">{{ form.nombre.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.rut_sitfa.label }}:</label>
+                {{ form.rut_sitfa }}
+                <small class="form-text text-muted">{{ form.rut_sitfa.help_text }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="row d-flex flex-wrap">
+        <div class="col-xs-12 col-sm-12">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.direccion.label }} (*):</label>
+                {{ form.direccion }}
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.region.label }}:</label>
+                {{ form.region }}
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.comuna.label }}:</label>
+                {{ form.comuna }}
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-12">
+            <div class="form-group">
+                <div class="d-flex justify-content-between w-100 m-0 p-0">
+                    <label class="col-form-label-sm w-50">{{ form.territorio.label }}
+                        (*):</label>
+                    <div class="w-50 text-right" style="display: none;" id="divRegional">
+                        <div class="custom-control custom-switch" >
+                            <input type="checkbox" class="custom-control-input" id="btnRegional">
+                            <label class="custom-control-label" for="btnRegional">Todas</label>
+                        </div>
+                    </div>
+                </div>
+                {{ form.territorio }}
+
+            </div>
+        </div>
+    </div>
+    <div class="row d-flex flex-wrap">
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.emails.label }} (*):</label>
+                {{ form.emails }}
+                <small class="form-text text-muted">{{ form.emails.help_text }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="row d-flex flex-wrap">
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.fono.label }}:</label>
+
+                <div class="input-group mb-3">
+                    <select class="pr-2 bg-secondary text-white fa" name="prefijo" id="prefijo"
+                            style="border: 1px solid #ced4da; border-radius: 5px 0px 0px 5px;">
+                        <option class="fa" value="+569">&#xf3cd; +56 9</option>
+                        <option class="fa" value="+562">&#xf879; +56 2</option>
+                    </select>
+                    <input type="tel" id="nuevo_fono" class="form-control" minlength="8" maxlength="8"
+                           pattern="[2-9]{1}[0-9]{7}"
+                           autocomplete="off"
+                           placeholder="234567891" aria-label="234567891">
+                    <div class="input-group-append">
+                        <!--<button class="btn btn-outline-success" type="button" id="btn_add_fono">Agregar</button>-->
+                        <button class="btn btn-success" type="submit" value="add" id="btn_add_fono"
+                                style="border-radius: 0px 5px 5px 0px !important;"><i class="fas fa-plus"></i> <i
+                                class="fas fa-hashtag"></i></button>
+                    </div>
+                </div>
+                <small class="form-text text-muted">Puede agregar un máximo de 5 números</small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            <ul class="list-group list-group-flush pt-sm-4" id="list_fono">
+
+            </ul>
+        </div>
+        <div class="col-xs-12 col-sm-12">
+            {{ form.fono }}
+            <small class="form-text text-muted">{{ form.fono.help_text }}</small>
+        </div>
+    </div>
+
+
+
+
+{% endblock %}
+
+{% block javascript %}
+
+    <script>
+        let select_region = $('select[name="region"]');
+        //let select_provincia = $('select[name="provincia"]');
+        let select_comuna = $('select[name="comuna"]');
+        let select_territorio = $('select[name="territorio"]');
+        const $sel_pre = document.getElementById('prefijo');
+        const $input_fono = document.getElementById('nuevo_fono');
+        const $lista_fono = document.getElementById('list_fono');
+        const $hdnfono = document.getElementById('id_fono');
+    </script>
+
+    <script>
+
+        $("input[name='nombre']").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '/oficio/add/',
+                    type: 'POST',
+                    data: {
+                        'action': 'autocomplete',
+                        'term': request.term
+                    },
+                    dataType: 'json',
+                }).done(function (data) {
+                    response(data);
+
+                }).fail(function (jqXHR, textStatus, errorThrown) {
+                    //alert(textStatus + ': ' + errorThrown);
+                }).always(function (data) {
+
+                });
+            },
+            delay: 500,
+            minLength: 3,
+            select: function (event, ui) {
+                console.log(ui.item);
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Insitución registrada',
+                    text: 'Si desea realizar editar en los datos de la institución, lo puede hacer desde el listado de instituciones',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        location.reload();
+                    }
+                });
+            }
+        });
+
+
+    </script>
+
+    <script src="{% static 'institucion/js/create.js' %}"></script>
+
+{% endblock %}

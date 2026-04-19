@@ -1,0 +1,188 @@
+{% extends 'form.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block head_form %}
+    <link rel="stylesheet" href="{% static 'lib/datatables-1.11.2/datatables/css/dataTables.bootstrap4.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/css/responsive.bootstrap4.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'lib/jquery-ui-1.12.1/jquery-ui.css' %}">
+    <script src="{% static 'lib/jquery-ui-1.12.1/jquery-ui.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/datatables/js/jquery.dataTables.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/datatables/js/dataTables.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/js/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/js/responsive.bootstrap4.min.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'oficio/css/create.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+    <div class="card card-default">
+        <div class="card-header">
+            <h3 class="card-title {{ color_title }}">
+                <i class="{{ icon }}"></i> {{ title }}
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-4 col-xl-3">
+                    <form method="post" action="." name="formOficio" enctype="multipart/form-data">
+                        <div class="card card-default">
+                            <div class="card-header">
+                                <h3 class="card-title text-primary">
+                                    <i class="far fa-edit"></i> &nbsp;&nbsp;Formulario de ingreso
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                {% csrf_token %}
+                                {{ form.non_fiels_errors }}
+                                <input type="hidden" name="action" value="{{ action }}">
+                                {% if form.errors %}
+                                    <div class="alert alert-danger alert-dismissible">
+                                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">X
+                                        </button>
+                                        <h5><i class="icon fas fa-ban"></i> Ha ocurrido un error al querer guardar un
+                                            registro
+                                        </h5>
+                                        <ul>
+                                            {% for field in form %}
+                                                {% for error in field.errors %}
+                                                    <li>{{ error }}</li>
+                                                {% endfor %}
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                {% endif %}
+{# {% if request.user.unidad == 5 or request.user.is_staff == True %} block{% else %} none{% endif %};#}
+                                <div class="form-group"
+                                     style="display:{{ display }}">
+                                    <label class="col-form-label-sm">{{ form.tribunal.label }}:</label>
+                                    {{ form.tribunal }}
+                                    <!--<small class="form-text text-muted"></small>-->
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-form-label-sm">{{ form.rit.label }}:</label>
+                                    <div class="input-group">
+                                        {{ form.rit }}
+                                        <div class="input-group-append">
+                                            <button class="btn btn-sm btn-outline-secondary" title="Pegar RIT"
+                                                    type="button" id="copyRit" TABINDEX="-1">
+                                                <i class="fas fa-paste"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <!--<small class="form-text text-muted"></small>-->
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-form-label-sm">{{ form.institucion.label }}:</label>
+                                    {{ form.institucion }}
+                                    <!--<small class="form-text text-muted"></small>-->
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-form-label-sm">{{ form.motivo.label }}:</label>
+                                    {{ form.motivo }}
+                                    <!--<small class="form-text text-muted"></small>-->
+                                </div>
+                                <div class="form-group" id="divJuez" style="display: none;">
+                                    <label class="col-form-label-sm">{{ form.juez.label }}:</label>
+                                    {{ form.juez }}
+                                    <!--<small class="form-text text-muted"></small>-->
+                                </div>
+                                <div class="form-group" id="divFormaEnvio" style="display: none;">
+                                    <label class="col-form-label-sm">{{ form.forma_envio.label }}:</label>
+                                    {{ form.forma_envio }}
+                                    <!--<small class="form-text text-muted"></small>-->
+                                </div>
+                            </div>
+                            <div class="card-footer text-center" style="background: none !important">
+                                {% block form_button %}
+                                    <button type="submit" id="enviarOficio"
+                                            class="btn btn-xs btn-block btn-outline-primary">
+                                        <i class="fas fa-save"></i> Obtener
+                                    </button>
+                                {% endblock %}
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-8 col-xl-9">
+                    <div class="card card-default">
+                        <div class="card-header d-flex align-self-center w-100">
+                            <h3 class="card-title text-success">
+                                <i class="fas fa-list-ol"></i>&nbsp;&nbsp;Listado de numeros obtenidos
+                            </h3>
+                            <div class="ml-auto">
+                                <a href="{{ list_url }}" class="btn btn-success btn-xs">
+                                    <i class="fas fa-book-open"></i> Libro de oficios
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-sm table-bordered" id="data" style="width:100%">
+                                <thead>
+                                <tr class="bg-success">
+                                    <th style="width: 0%">#</th>
+                                    <th style="width: 5%;">Tribunal</th>
+                                    <th style="width: 15%;">Nro.</th>
+                                    <th style="width: 10%;">RIT</th>
+                                    <th style="width: 25%;">Institución</th>
+                                    <th style="width: 20%;">Motivo</th>
+                                    <th style="width: 10%;">Juez</th>
+                                    <th style="width: 10%;">F. Envío</th>
+                                    <th style="width: 5%;">Estado</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-center">
+
+        </div>
+    </div>
+
+    <script>
+        $("input[name='institucion']").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: window.location.pathname,
+                    type: 'POST',
+                    data: {
+                        'action': 'autocomplete',
+                        'term': request.term
+                    },
+                    dataType: 'json',
+                }).done(function (data) {
+                    response(data);
+
+                }).fail(function (jqXHR, textStatus, errorThrown) {
+                    //alert(textStatus + ': ' + errorThrown);
+                }).always(function (data) {
+
+                });
+            },
+            delay: 500,
+            minLength: 2,
+            select: function (event, ui) {
+                //console.log(ui.item);
+                document.getElementById('id_motivo').focus()
+            }
+        });
+
+
+    </script>
+
+    <script src="{% static 'oficio/js/create.js' %}"></script>
+
+{% endblock %}
+
+
+

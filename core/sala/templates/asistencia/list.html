@@ -1,0 +1,35 @@
+{% extends 'list.html' %}
+{% load static %}
+{% block head_list %}
+
+{% endblock %}
+
+{% block filtro %}
+{#    <div class="float-left pt-1 pr-1 text-bold">#}
+{#        {{ formfilter.filtroyear.label }}:#}
+{#    </div>#}
+{#    <div class="float-left">#}
+{#        {{ formfilter.filtroyear }}#}
+{#    </div>#}
+{% endblock %}
+
+{% block columns %}
+    <tr>
+
+        <th scope="col" style="width: 10%;"><i class="fa fa-calendar-day"></i> F. Ingreso</th>
+        <th scope="col" style="width: 10%;"><i class="fa fa-barcode"></i> RIT</th>
+        <th scope="col" style="width: 25%;"><i class="fa fa-user-circle"></i> Nombre Solicitante</th>
+        <th scope="col" style="width: 10%;"><i class="fa fa-user-tie"></i> Generado por</th>
+        <th scope="col" style="width: 5%;"><i class="fas fa-certificate"></i> </th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block javascript %}
+
+    <script src="{% static 'asistencia/js/list.js' %}"></script>
+{% endblock %}

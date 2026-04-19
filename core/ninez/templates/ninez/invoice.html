@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+
+        * {
+            color: black;
+        }
+
+        body {
+            font-family: "Roboto", "Lucida Grande", Verdana, Arial, sans-serif;
+            font-size: 12px;
+            padding: 0;
+            margin: 0;
+            color: black;
+        }
+
+        @page {
+            size: 8.5in 13in; /* Change from the default size of A4 */
+            margin: 1.5cm 2cm 0.5cm 2cm; /* Set margin on each page */
+
+        }
+
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+<div class="container-fluid">
+    <div class="col-9 text-justify">
+        <div class="row">
+            <div class="col-10">
+                <h4 class="mt-4 border-bottom  border-left w-75 pl-2 pb-2">Derivación a Mejor Niñez</h4>
+            </div>
+            <div class="col-2 text-right">
+                <img src="{% static 'img/logo_march1.png' %}" style="width: 70px; height: 80px" class="pt-2">
+            </div>
+        </div>
+    </div>
+    <div class="col-9 mt-3">
+        <div class="row">
+            <h5 class=" w-75 ml-4 p-2 rounded border border-secondary text-center">Antecedentes de la causa</h5>
+            <div class="col-4 mt-3 ">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {{ derivacion.rit }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fas fa-barcode text-secondary"></i> RIT
+                </div>
+            </div>
+            <div class="col-8 mt-3 ">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {{ derivacion.nna }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fas fa-child text-secondary"></i> Niño, Niña o Adolescente
+                </div>
+            </div>
+            <div class="col-4 mt-3 ">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {{ derivacion.user_ct.shortName }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fas fa-user-graduate text-secondary"></i> Consejer@ Técnico
+                </div>
+            </div>
+            <div class="col-4 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold text-dark">
+                     {{ derivacion.fecha_creacion|date:'d-m-Y' }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="far fa-calendar-plus text-secondary"></i> Fecha de ingreso
+                </div>
+
+            </div>
+            <div class="col-4 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {{ derivacion.fecha_documento|date:'d-m-Y' }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fa fa-calendar-check text-secondary"></i> Fecha de Aud o resol.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-9 mt-3">
+        <div class="row">
+            <h5 class=" w-75 ml-4 p-2 mt-4 rounded border border-secondary text-center">Antecedentes de la
+                derivación</h5>
+            <div class="col-4 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {{ derivacion.get_linea_accion_display }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fas fa-map-signs text-secondary"></i> Línea de Acción
+                </div>
+
+            </div>
+            <div class="col-4 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                        {{ derivacion.get_tipo_programa_display }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fas fa-hospital-user text-secondary"></i> Tipo de Programa
+                </div>
+            </div>
+            <div class="col-4 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {% if derivacion.sugerencia != None %}
+                        {{ derivacion.sugerencia }}
+                    {% else %}
+                        <em>No se indica</em>
+                    {% endif %}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="far fa-building text-secondary"></i> Institución sugerida
+                </div>
+            </div>
+            <div class="col-4 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {{ derivacion.get_complejidad_display }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fas fa-list-ol text-secondary"></i> Complejidad
+                </div>
+            </div>
+            <div class="col-4 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {{ derivacion.plazo_intervencion }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="far fa-calendar-alt text-secondary"></i> Plazo de Intervención
+                </div>
+            </div>
+            <div class="col-4 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-center text-bold">
+                    {{ derivacion.plazo_informe }}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fas fa-calendar-week text-secondary"></i> Remisión de Informes
+                </div>
+            </div>
+            <div class="col-12 mt-3">
+                <div class="border-bottom w-100 pt-1 pb-1 text-justify">
+                    {% if derivacion.objetivos_medida != '' %}
+                        {{ derivacion.objetivos_medida }}
+                    {% else %}
+                        <em>No se indican</em>
+                    {% endif %}
+                </div>
+                <div class="text-center w-100 mt-0 pt-0 text-secondary mb-1">
+                    <i class="fas fa-crosshairs text-secondary"></i> Objetivos de la medidas
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-9 mt-1">
+        <div class="row">
+            <h5 class=" w-75 ml-4 p-2 mt-4 rounded border border-secondary text-center">Parámetros de la derivación</h5>
+            <div class="col-6 mt-1">
+                <div class="border-bottom w-100 mt-1 pt-1 text-secondary mb-1">
+                    <i class="far fa-list-alt text-secondary"></i> Causales de derivación
+                </div>
+                <div class="w-100 pt-1 pb-1 text-bold">
+                    <ol style="font-size: 11px;">
+                        {% for causa in  derivacion.causales.all %}
+                            <li>{{ causa }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+            <div class="col-6 mt-1">
+                <div class="border-bottom w-100 mt-1 pt-1 text-secondary mb-1">
+                    <i class="fas fa-list text-secondary"></i> Derechos vulnerados
+                </div>
+                <div class="w-100 pt-1 pb-1 text-bold">
+                    <ol style="font-size: 11px;">
+                        {% for vulneracion in  derivacion.derechos_vulnerados.all %}
+                            <li>{{ vulneracion }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-9 mt-1">
+        <div class="row">
+            <div class="col-6 mt-1">
+                <div class=" border-bottom w-100 mt-1 pt-1 text-secondary mb-1">
+                    <i class="fas fa-tasks text-secondary"></i> Objetivos Generales
+                </div>
+                <div class="w-100 pt-1 pb-1  text-bold">
+                    <ol style="font-size: 11px;">
+                        {% for objetivos in  derivacion.objetivos_generales.all %}
+                            <li>{{ objetivos }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+            <div class="col-6 mt-1">
+                <div class=" border-bottom w-100 mt-1 pt-1 text-secondary mb-1">
+                    <i class="fas fa-clipboard-list text-secondary"></i> Condiciones Individuales
+                </div>
+                <div class="w-100 pt-1 pb-1 text-bold">
+
+                    {% if derivacion.condiciones_individuales.count > 0 %}
+                        <ol style="font-size: 11px;">
+                            {% for derechos in  derivacion.condiciones_individuales.all %}
+                                <li>{{ derechos }}</li>
+                            {% endfor %}
+                        </ol>
+                    {% else %}
+                        <p class="text-justify m-2"><em>No se indican</em></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

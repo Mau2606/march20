@@ -1,0 +1,121 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block head %}
+    <link rel="stylesheet" href="{% static 'lib/datatables-1.11.2/datatables/css/dataTables.bootstrap4.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/css/buttons.bootstrap4.min.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/css/responsive.bootstrap4.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/css/buttons.dataTables.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/css/buttons.bootstrap4.min.css' %}">
+
+
+    <script src="{% static 'lib/datatables-1.11.2/datatables/js/jquery.dataTables.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/datatables/js/dataTables.bootstrap4.min.js' %}"></script>
+
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/js/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/js/responsive.bootstrap4.min.js' %}"></script>
+
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/dataTables.buttons.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/JSZip-2.5.0/jszip.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/pdfmake-0.1.36/pdfmake.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/pdfmake-0.1.36/vfs_fonts.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.html5.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.print.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.colVis.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.html5.min.js' %}"></script>
+
+
+    {% block head_list %}
+
+    {% endblock %}
+
+
+{% endblock %}
+
+{% block content %}
+    <form method="post" action="." enctype="multipart/form-data">
+        <input type="hidden" name="action" value="{{ action }}">
+        <div class="card card-default">
+            <div class="card-header pb-1 pt-2">
+                <div class="d-flex justify-content-between">
+                    <h3 class="card-title text-bold {{ color_title }} ">
+                        <i class="{{ icon }}"></i>&nbsp;&nbsp;{{ title }}
+                    </h3>
+                    <div class="filtro">
+                        {% block filtro %}
+
+                        {% endblock %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                {% block table %}
+                    <table class="table" id="data">
+                        <thead>
+                        {% block columns %}
+
+                        {% endblock %}
+                        </thead>
+                        <tbody>
+                        {% block rows %}
+
+                        {% endblock %}
+                        </tbody>
+                    </table>
+                {% endblock %}
+            </div>
+            <div class="card-footer">
+                {% block buttons_list %}
+                    <div class="d-flex justify-content-center align-items-center">
+                        <a href="{{ create_url }}" class="btn btn-primary rounded-pill m-1">
+                            <i class="fas fa-plus"></i> Nuevo registro
+                        </a>
+                        <a href="{{ list_url }}" class="btn btn-success rounded-pill m-1">
+                            <i class="fas fa-sync-alt"></i> Actualizar
+                        </a>
+                    </div>
+
+                {% endblock %}
+            </div>
+        </div>
+    </form>
+{% endblock %}
+
+{% block javascript %}
+    <script type="application/javascript">
+      $(document).ready(function () {
+        $('#data').DataTable({
+          responsive: true,
+          autoWidth: false,
+          "language": {
+            url: '{% static 'lib/datatables-1.11.2/spanish.txt' %}'
+          }
+        });
+        /*$('.btnTest').on('click', function () {
+            $.ajax({
+                url: '
+        {%  url 'prueba:category_list' %}',
+                    type: 'post',
+                    data: {id: 1},
+                    DataType: 'json'
+                }).done(function (data) {
+                    console.log(data);
+                    //            (Obj petición, tipo Peticion, Error)
+                }).fail(function (jqXHR, textStatus, errorThrow) {
+                    alert(textStatus + ': ' + errorThrow);
+                }).always(function () {
+
+                });
+            });*/
+
+      });
+
+      $('[data-toggle="tooltip"]').tooltip();
+
+    </script>
+{% endblock %}

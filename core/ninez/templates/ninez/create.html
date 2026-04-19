@@ -1,0 +1,217 @@
+{% extends 'form.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block head_form %}
+    <link rel="stylesheet" href="{% static 'lib/bootstrap4-toggle/css/bootstrap4-toggle.min.css' %}">
+    <script src="{% static 'lib/bootstrap4-toggle/js/bootstrap4-toggle.min.js' %}"></script>
+{% endblock %}
+
+{% block form_fields %}
+
+    <style>
+        /* Chrome, Safari, Edge, Opera */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: inner-spin-button;
+            margin: 0;
+        }
+
+        /* Firefox
+        input[type=number] {
+            -moz-appearance: spinner-upbutton;
+        }*/
+
+
+    </style>
+
+    <div class="row d-flex flex-wrap">
+        <div class="col-lg-6 col-md-6 col-sm-7 col-xs-12">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.rit.label }}:</label>
+                <div class="float-left p-1">
+                    {{ form.rit|append_attr:"class:form-control-sm" }}
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-2 offset-xl-4 col-lg-3 offset-lg-3 col-md-3 offset-md-3 col-sm-4 offset-sm-1 col-xs-12 text-right">
+            <div class="form-group text-left">
+                <label class="col-form-label-sm">{{ form.fecha_documento.label }}:</label>
+                {{ form.fecha_documento }}
+                <small class="form-text text-muted">Fecha en que se hará la audiencia o resol</small>
+            </div>
+        </div>
+
+    </div>
+    <div class="row d-flex flex-wrap">
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.tipo_documento.label }}:</label>
+                {% for tipo in form.tipo_documento %}
+                    <div class="form-check form-check-inline">
+                        {{ tipo.tag }}
+                        <label class="form-check-label" for="{{ tipo.id_for_label }}">
+                            {{ tipo.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+                <small class="form-text text-muted">Corresponda si es en audiencia o resolución</small>
+            </div>
+        </div>
+
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <div class="d-flex justify-content-between">
+                    <label class="col-form-label-sm">
+                        {{ form.nna.label }}:
+                    </label>
+                    <label class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="todos" value="Todos">
+                        <label class="form-check-label col-form-label-sm" for="todos">Todos</label>
+                    </label>
+                </div>
+                {{ form.nna }}
+                <small class="form-text text-muted">Si se aplica la misma medida a todos los NNA, seleccione la casilla
+                    Todos</small>
+            </div>
+        </div>
+    </div>
+    <div class="row d-flex flex-wrap">
+        <div class="col-xs-12 col-sm-3">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.linea_accion.label }}:</label>
+                {{ form.linea_accion }}
+                <small class="form-text text-muted"></small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.tipo_programa.label }}:</label>
+                {{ form.tipo_programa }}
+                <small class="form-text text-muted"></small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <div class="form-group">
+                    <label class="col-form-label-sm">{{ form.sugerencia.label }}:</label>
+                    {{ form.sugerencia }}
+                    <small class="form-text text-muted">Fecha en que se hará la audiencia</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.complejidad.label }}:</label>
+                {{ form.complejidad }}
+                <small class="form-text text-muted"></small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.plazo_intervencion.label }}:</label>
+                <div class="input-group input-group-sm">
+                    {{ form.plazo_intervencion }}
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">Mes(es)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.plazo_informe.label }}:</label>
+                <div class="input-group input-group-sm">
+                    {{ form.plazo_informe }}
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">Mes(es)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+            <div class="form-group">
+                <div class="form-group">
+                    <label class="col-form-label-sm w-100">{{ form.articulo_80bis.label }} (*)</label>
+                    <div class="px-3">
+                        {{ form.articulo_80bis }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.objetivos_medida.label }}:</label>
+                {{ form.objetivos_medida }}
+                <small class="form-text text-muted" id="contador">0/1000</small>
+            </div>
+        </div>
+    </div>
+    <div class="row border d-flex flex-wrap ">
+        <div class="col-sm-4 col-xs-12">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.causales.label }}:</label>
+                {% for causa in form.causales %}
+                    <div class="custom-control custom-switch" id="divCausal">
+                        {{ causa.tag }}
+                        <label class="custom-control-label font-italic font-weight-lighter" style="font-size: small;"
+                               for="{{ causa.id_for_label }}">
+                            {{ causa.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-sm-4 col-xs-12">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.derechos_vulnerados.label }}:</label>
+                {% for derecho in form.derechos_vulnerados %}
+                    <div class="custom-control custom-switch" id="divDerecho">
+                        {{ derecho.tag }}
+                        <label class="custom-control-label font-italic font-weight-lighter" style="font-size: small;"
+                               for="{{ derecho.id_for_label }}">
+                            {{ derecho.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-sm-4 col-xs-12">
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.objetivos_generales.label }}:</label>
+                {% for objetivo in form.objetivos_generales %}
+                    <div class="custom-control custom-switch" id="divObjetivo">
+                        {{ objetivo.tag }}
+                        <label class="custom-control-label font-italic font-weight-lighter" style="font-size: small;"
+                               for="{{ objetivo.id_for_label }}">
+                            {{ objetivo.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-group">
+                <label class="col-form-label-sm">{{ form.condiciones_individuales.label }}:</label>
+                {% for condiciones in form.condiciones_individuales %}
+                    <div class="custom-control custom-switch">
+                        {{ condiciones.tag }}
+                        <label class="custom-control-label font-italic font-weight-lighter " style="font-size: small;"
+                               for="{{ condiciones.id_for_label }}">
+                            {{ condiciones.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript %}
+    <script>
+        let feriados = {{ feriados|safe }};
+        let format_Date = "dd-mm-yyyy";
+        let today = moment().format('DD-MM-YYYY');
+    </script>
+    <script src="{% static 'ninez/js/create.js' %}"></script>
+{% endblock %}

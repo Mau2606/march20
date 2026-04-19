@@ -1,0 +1,66 @@
+{% extends 'list.html' %}
+
+{% load static %}
+
+
+{% block columns %}
+    <tr class="text-center">
+        <th scope="col" style="width: 35%"><i class="fas fa-building"></i> Institución</th>
+        <th scope="col" style="width: 15%"><i class="fas fa-barcode"></i> RUT-SITFA</th>
+        <th scope="col" style="width: 30%"><i class="far fa-envelope"></i> E-MAIL</th>
+        <th scope="col"><i class="fas fa-tasks"></i> Opciones</th>
+    </tr>
+{% endblock %}
+
+
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block javascript %}
+
+    <!-- Modal -->
+    <div class="modal fade" id="myModal" data-backdrop="static" data-keyboard="false" tabindex="-1"
+         aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-primary"><i class="fas fa-building"></i> <span class="text-bold" id="modalTitle"></span></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <table class="table table-sm" id="data_pro">
+                        <thead>
+                        <tr class="bg-primary">
+                            <th>#</th>
+                            <th><i class="fas fa-user-graduate"></i> Nombre</th>
+                            <th class="text-left"> <i class="fas fa-barcode fa-sm"></i> RUN</th>
+                            <th class="text-left"><i class="fa fa-tools fa-sm"></i> Cargo</th>
+                            <th><i class="fa fa-envelope fa-sm"></i> E-mail</th>
+                            <th class="text-center"><i class="fa fa-mobile-phone fa-sm"></i> Fono</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{% static 'institucion/js/list.js' %}"></script>
+
+
+{% endblock %}

@@ -1,0 +1,101 @@
+{% load static %}
+
+<div id="calculadora" class="about-area area-padding">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="section-headline text-center">
+                    <h3><span class='bx bxs-calculator'></span> Calculadora UTM</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row m-4">
+            <!-- Calculadora -->
+            <div class="row text-center d-flex align-items-start justify-content-center"
+                 style="min-height: 400px;">
+                <div class="col-md-6 col-sm-12 col-xs-12 ">
+                    <form id="utm_calculator">
+                        <div class=" col-md-12 offset-md-0 col-sm-8 offset-sm-2 col-xs-10 offset-xs-1 pt-3">
+                            <div class="btn-group">
+                                {% for radio in utm_cal.radioUTM %}
+                                    {{ radio.tag }}
+                                    <label class="btn btn-outline-primary"
+                                           for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="col-md-10 offset-md-1 col-sm-8 offset-sm-2 col-xs-10 offset-xs-1 pt-3">
+                            <div id="divMTU">
+                                <div class="input-group">
+                                    <span class="input-group-text"><b><i class="bx bx-dollar"></i>CL</b></span>
+                                    <div class="flex-grow-1 form-floating">
+                                        {{ utm_cal.MoneyToUTM }}
+                                        <label for="{{ utm_cal.MoneyToUTM.id_for_label }}">{{ utm_cal.MoneyToUTM.label }}</label>
+                                    </div>
+                                </div>
+                                <div id="emailHelp" class="form-text">Ingresar de 1 a 15000000. Sin puntos ni
+                                    decimales
+                                </div>
+                            </div>
+                            <div class="" id="divUTM" style="display: none;">
+                                <div class="input-group">
+                                    <div class="flex-grow-1 form-floating">
+                                        {{ utm_cal.UTMToMoney }}
+                                        <label for="{{ utm_cal.UTMToMoney.id_for_label }}">{{ utm_cal.UTMToMoney.label }}</label>
+                                    </div>
+                                    <span class="input-group-text"><b>U.T.M.</b></span>
+                                </div>
+                                <div id="emailHelp" class="form-text">Ingrese entre 1,00 y 1000,00 UTMs. Separar los decimales con coma ( , )</div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-8 offset-md-2 offset-sm-2 col-xs-10 offset-xs-1 pt-3">
+                            <div class="d-grid gap-2">
+                                <button id="btn-calculo" class="btn btn-outline-primary btn-lg rounded-pill"
+                                        type="button"><b>Calcular UTMs</b>
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="col-md-6 col-xs-12 bg-light p-3 border-bottom border-top border-1"
+                     style="min-height: 235px;">
+                    <div class="row pb-2">
+                        <div class="col-sm-4 col-4 text-center">
+                            <h6>Año</h6>
+                            <h5><b id="cal_year"></b></h5>
+                        </div>
+                        <div class="col-sm-4 col-4 text-center">
+                            <h6>Mes</h6>
+                            <h5><b id="cal_mes"></b></h5>
+                        </div>
+                        <div class="col-sm-4 col-4 text-center">
+                            <h6>Valor UTM</h6>
+                            <h5><b id="cal_valor"></b></h5>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <div class="container">
+                                <h6 id="cal_input" class="p-1 w-100 text-secondary border-bottom border-secondary"
+                                    style="display:none;">$ 123.456.000</h6>
+
+                                <h4 id="cal_result"
+                                    class="text-success text-bold w-100 border-bottom border-2 border-success mt-3 p-2"
+                                    style="display:none;"></h4>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center" id="tb_decimal">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End col-->
+        </div>
+    </div>
+
+</div>
+<!-- End About Section -->

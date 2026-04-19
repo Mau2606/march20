@@ -1,0 +1,130 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+
+{% block head %}
+
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid bg-white">
+        <div class="row">
+            <div class="col-8">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Special title treatment</h5>
+                                <p class="card-text">With supporting text below as a natural lead-in to additional
+                                    content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Special title treatment</h5>
+                                <p class="card-text">With supporting text below as a natural lead-in to additional
+                                    content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h3>Tareas Administrativas</h3>
+                        <ul class="list-group list-group-flush list-group-horizontal text-center">
+                            <a href="" class="list-group-item list-group-item-action list-group-item-info">Crear
+                                Criterios</a>
+                            <a href="" class="list-group-item list-group-item-action list-group-item-info">Aperturar
+                                Salas</a>
+                            <a href="" class="list-group-item list-group-item-action list-group-item-info">Agendar Fecha
+                                de audiencias</a>
+                            <a href=""
+                               class="list-group-item list-group-item-action list-group-item-info">Estadísticas</a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="row">
+                    <div class="card text-center">
+                        <div class="card-header">
+
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <nav class="w-100">
+                                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                        <button class="nav-link active" id="nav-home-tab" data-toggle="tab"
+                                                data-target="#nav-home" type="button" role="tab"
+                                                aria-controls="nav-home"
+                                                aria-selected="true">Home
+                                        </button>
+                                        <button class="nav-link" id="nav-profile-tab" data-toggle="tab"
+                                                data-target="#nav-profile" type="button" role="tab"
+                                                aria-controls="nav-profile" aria-selected="false">Profile
+                                        </button>
+                                        <button class="nav-link" id="nav-contact-tab" data-toggle="tab"
+                                                data-target="#nav-contact" type="button" role="tab"
+                                                aria-controls="nav-contact" aria-selected="false">Contact
+                                        </button>
+                                    </div>
+                                </nav>
+                                <div class="tab-content" id="nav-tabContent">
+                                    <div class="tab-pane fade show active" id="nav-home" role="tabpanel"
+                                         aria-labelledby="nav-home-tab">...
+                                    </div>
+                                    <div class="tab-pane fade" id="nav-profile" role="tabpanel"
+                                         aria-labelledby="nav-profile-tab">...
+                                    </div>
+                                    <div class="tab-pane fade" id="nav-contact" role="tabpanel"
+                                         aria-labelledby="nav-contact-tab">...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <hr>
+        <div class="row">
+             <div class="col-12">
+                <div class="row">
+                    <div class="col-4">
+                        <div class="list-group" id="list-tab" role="tablist">
+                            <a class="list-group-item list-group-item-action active" id="list-home-list"
+                               data-toggle="list" href="#list-home" role="tab" aria-controls="home">Home</a>
+                            <a class="list-group-item list-group-item-action" id="list-profile-list" data-toggle="list"
+                               href="#list-profile" role="tab" aria-controls="profile">Profile</a>
+                            <a class="list-group-item list-group-item-action" id="list-messages-list" data-toggle="list"
+                               href="#list-messages" role="tab" aria-controls="messages">Messages</a>
+                            <a class="list-group-item list-group-item-action" id="list-settings-list" data-toggle="list"
+                               href="#list-settings" role="tab" aria-controls="settings">Settings</a>
+                        </div>
+                    </div>
+                    <div class="col-8">
+                        <div class="tab-content" id="nav-tabContent">
+                            <div class="tab-pane fade show active" id="list-home" role="tabpanel"
+                                 aria-labelledby="list-home-list">...
+                            </div>
+                            <div class="tab-pane fade" id="list-profile" role="tabpanel"
+                                 aria-labelledby="list-profile-list">...
+                            </div>
+                            <div class="tab-pane fade" id="list-messages" role="tabpanel"
+                                 aria-labelledby="list-messages-list">...
+                            </div>
+                            <div class="tab-pane fade" id="list-settings" role="tabpanel"
+                                 aria-labelledby="list-settings-list">...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

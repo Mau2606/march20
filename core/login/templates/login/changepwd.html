@@ -1,0 +1,91 @@
+{% extends 'login/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+    <div class="login-box">
+
+        <div class="card">
+            <div class="card-header text-center">
+
+                <h1 class="h1 text-primary">
+                    <a class="" href="{% url 'index' %}">
+                        <img src="{% static 'img/logo_march.png' %}" alt="AdminLTE Logo"
+                             class="brand-image img-circle "
+                             style=" width: 64px; height: 64px;">
+                        <b>MARCH</b> - LTE
+                    </a>
+                </h1>
+            </div>
+            <div class="card-body login-card-body">
+                <p class="login-box-msg text-secondary"><strong>Establecer de contraseña</strong></p>
+                <div class="alert alert-default-warning" role="alert">
+                    <small class="form-text">
+                        <strong>La contraseña debe tener entre 6 y 12 caracteres</strong>
+                    </small>
+                </div>
+                <form action=".." method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}"/>
+                    <div class="input-group mb-3">
+                        {{ form.password }}
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group mb-3">
+                        {{ form.confirmPassword }}
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success btn-block">
+                                <i class="fas fa-lock"></i> <b>Establecer Contraseña</b></button>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                </form>
+            </div>
+            <!-- /.login-card-body -->
+        </div>
+        <script type="application/javascript">
+            $(function () {
+                $('form').on('submit', function (e) {
+                    e.preventDefault();
+                    var parameters = new FormData(this);
+                    title = 'Confirmación';
+                    content = '¿Estás seguro de cambiar tu contraseña?'
+                    submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                        Swal.fire({
+                            title: 'Contraseña modificada correctamente',
+                            html: 'En los próximo segundos será redirigido a Login',
+                            icon: 'success',
+                            timer: 6000,
+                            timerProgressBar: true,
+                            didOpen: () => {
+                                Swal.showLoading()
+                                const b = Swal.getHtmlContainer().querySelector('b')
+                                timerInterval = setInterval(() => {
+                                    b.textContent = Swal.getTimerLeft()
+                                }, 100)
+                            },
+                            willClose: () => {
+                                location.href = '{{ login_url }}';
+                            }
+                        }).then((result) => {
+
+                        });
+                    });
+                });
+
+            })
+        </script>
+
+    </div>
+{% endblock %}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+</head>
+<body style="margin: 0 auto; width: 80%">
+    <div style="width: 100%;">
+        <table style="width:100%;border: 1px solid #0a53be; border-collapse: collapse;">
+            <tr style="border: 1px solid #595959; border-collapse: collapse; background-color: #00ceb0;">
+                <th colspan="4"><h3 style="color: #0a53be; letter-spacing: 10px;">Derivación a Mejor Niñez</h3></th>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">C. Tecnic@</td>
+                <th style="border: 1px solid #595959; border-collapse: collapse;">{{ derivacion.user_ct.short_name }}</th>
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">F. Aud o Resol</td>
+                <th style="border: 1px solid #595959; border-collapse: collapse;">{{ derivacion.fecha_documento.human }}</th>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">RIT</td>
+                <th style="border: 1px solid #595959; border-collapse: collapse;">{{ derivacion.rit }}</th>
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">N.N.A.</td>
+                <th style="border: 1px solid #595959; border-collapse: collapse;">{{ derivacion.nna }}</th>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">Tipo de Programa</td>
+                <th style="border: 1px solid #595959; border-collapse: collapse;">{{ derivacion.tipo_programa }}</th>
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">Institución Sugerida</td>
+                <th style="border: 1px solid #595959; border-collapse: collapse;">
+                    {% if derivacion.sugerencia != null %}
+                        {{d.sugerencia}}
+                    {% else %}
+                        Ninguna
+                    {% endif %}
+                </th>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <td colspan="1" rowspan="2" style="border: 1px solid #595959; border-collapse: collapse;padding: 10px">
+                    Complejidad
+                </td>
+                <th colspan="1" rowspan="2"
+                    style="border: 1px solid #595959; border-collapse: collapse;">{{ derivacion.complejidad }}</th>
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">Plazo de Intervención</td>
+                <th style="border: 1px solid #595959; border-collapse: collapse;">{{ derivacion.plazo_intervencion }}</th>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">Plazo de Informe</td>
+                <th style="border: 1px solid #595959; border-collapse: collapse;">{{ derivacion.plazo_informe }}</th>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <td style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">Objetivos de Las Medidas</td>
+                <td colspan="3"
+                    style="border: 1px solid #595959; border-collapse: collapse; text-align: justify; padding: 5px;">{{ derivacion.objetivos_medida }}</td>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <th colspan="2" style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">Causales de
+                    Derivación
+                </th>
+                <th colspan="2" style="border: 1px solid #595959; border-collapse: collapse; color: #1c7430;">Derechos Vulnerados</th>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <td colspan="2" style="border: 1px solid #595959; border-collapse: collapse;padding: 10px">
+                    <ol>
+                        {%  for om in derivacion.objetivos_medida.all %}
+                            <li>{{ om.causal }}</li>
+                        {% endfor %}
+                    </ol>
+                </td>
+                <td colspan="2" style="border: 1px solid #595959; border-collapse: collapse;">
+                    <ol>
+                        {%  for dv in derivacion.derechos_vulnerados.all %}
+                            <li>{{ dv.causal }}</li>
+                        {% endfor %}
+                    </ol>
+                </td>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <th colspan="2" style="border: 1px solid #595959; border-collapse: collapse;padding: 10px; color: #1c7430;">Objetivos
+                    Generales
+                </th>
+                <th colspan="2" style="border: 1px solid #595959; border-collapse: collapse; color: #1c7430;">Condiciones Individuales</th>
+            </tr>
+            <tr style="border: 1px solid #595959; border-collapse: collapse;">
+                <td colspan="2" style="border: 1px solid #595959; border-collapse: collapse;padding: 10px">
+                    <ol>
+                        {%  for og in derivacion.objetivos_generales.all %}
+                            <li>{{ og.causal }}</li>
+                        {% endfor %}
+                    </ol>
+                </td>
+                <td colspan="2" style="border: 1px solid #595959; border-collapse: collapse;">
+                    <ol>
+                        {%  for ci in derivacion.condiciones_individuales.all %}
+                            <li>{{ ci.causal }}</li>
+                        {% endfor %}
+                    </ol>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

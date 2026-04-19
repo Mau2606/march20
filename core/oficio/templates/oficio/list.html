@@ -1,0 +1,62 @@
+{% extends 'list.html' %}
+{% load static %}
+{% block head_list %}
+
+
+{% endblock %}
+
+{% block filtro %}
+    <div class="float-left pt-1 pr-1 text-bold"
+         style="display: {% if request.user.unidad == 5 or request.user.is_staff == True %} block{% else %} none{% endif %};">
+        {{ formfilter.selectTribunal.label }}:
+    </div>
+    <div class="float-left pr-2"
+         style="display: {% if request.user.unidad == 5 or request.user.is_staff == True %} block{% else %} none{% endif %};">
+        {{ formfilter.selectTribunal }}
+    </div>
+    <div class="float-left pt-1 pr-1 text-bold">
+        {{ formfilter.filtroYear.label }}:
+    </div>
+    <div class="float-left">
+        {{ formfilter.filtroYear }}
+    </div>
+
+{% endblock %}
+
+{% block columns %}
+    <tr>
+        <th scope="col" class="hidden"><i class="fas fa-sort-numeric-up-alt"></i> ID</th>
+        <th scope="col" style="width: 8%;"><i class="fas fa-sort-numeric-up-alt"></i> Nro.</th>
+        <th scope="col" style="width: 8%;"><i class="fa fa-calendar-day"></i> F. Ingreso</th>
+        <th scope="col"><i class="fa fa-barcode"></i> RIT</th>
+
+        <th scope="col" style="width: 30%;"><i class="fas fa-building"></i> Institución</th>
+        <th scope="col"><i class="fas fa-paper-plane"></i> Motivo</th>
+
+        <th scope="col"><i class="fa fa-user-tie"></i> Juez</th>
+        <th scope="col"><i class="fa fa-user-tie"></i> Usuario</th>
+        <th scope="col"><i class="fa fa-traffic-light"></i> Estado</th>
+        <th scope="col">Acciones</th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block javascript %}
+    <!-- Modal -->
+    <div class="modal fade" id="ModalDetalleOficio" tabindex="-1" aria-labelledby="ModalDetalleOficioLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    ...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'oficio/js/list.js' %}"></script>
+{% endblock %}

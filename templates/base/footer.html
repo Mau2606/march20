@@ -1,0 +1,14 @@
+
+<footer class="main-footer">
+    <div class="float-right d-none d-sm-block">
+        <b>Version</b> Agosto 2023
+    </div>
+    <strong>Copyright &copy; 2022 - <span id="lastYear"></span> .</strong> Todos los derechos reservados.
+</footer>
+
+<script>
+    let lastDateFooter = new Date();
+    console.log(lastDateFooter);
+    let lastYearFooter = lastDateFooter.getFullYear();
+    document.getElementById('lastYear').innerText = lastYearFooter;
+</script>

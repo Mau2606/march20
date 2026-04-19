@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+    <div class="card">
+        <h5 class="card-header bg-success"><icon class="{{ icon }}"></icon> {{ title }}</h5>
+        <div class="card-body">
+            <div class="card">
+                <div class="card-header bg-secondary">
+                        <h5 class="card-title"><i class="fas fa-chart-pie"></i> Estadísticas</h5>
+                    </div>
+                <div class="card-body">
+                    <h5 class="card-title">Estadistica</h5>
+                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to
+                        additional content. This card has even longer content than the first to show that equal
+                        height action.</p>
+                </div>
+                </div>
+            <div class="card-deck">
+                <div class="card">
+                    <div class="card-header bg-primary">
+                        <h5 class="card-title"><i class="fas fa-door-open"></i> Apertura de Salas</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Esta opción permite habilitar las fecha de audiencias disponibles,
+                        asignado criterios</p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <small class="text-muted">
+                            <a href="{% url 'agenda:manager_apertura' %}" class="btn btn-outline-primary btn-xs">Acceder</a>
+                        </small>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <h5 class="card-title"><i class="fas fa-plus-square"></i> Creación de Criterios</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">This card has supporting text below as a natural lead-in to additional
+                            content.</p>
+                    </div>
+                    <div class="card-footer text-center">
+                        <small class="text-muted">
+                            <a href="#" class="btn btn-outline-warning btn-xs">Acceder</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+{% endblock %}

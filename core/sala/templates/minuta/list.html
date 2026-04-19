@@ -1,0 +1,41 @@
+{% extends 'list.html' %}
+
+{% load static %}
+{% block head_list %}
+    <script src="{% static 'minuta/js/list.js' %}"></script>
+{% endblock %}
+
+{% block filtro %}
+    <div class="float-left pt-1 pr-1 text-bold">
+        {{ formEstado.filtroEstado.label }}:
+    </div>
+    <div class="float-left">
+        {{ formEstado.filtroEstado }}
+    </div>
+
+
+{% endblock %}
+
+
+{% block columns %}
+
+    <tr class="text-center">
+        <th scope="col"><i class="fas fa-file-download"></i></th>
+        <th scope="col"><i class="fas fa-barcode"></i> RIT</th>
+        <th scope="col"><i class="fas fa-users"></i> Parte</th>
+        <th scope="col"><i class="far fa-calendar-plus"></i> Fecha Ingreso</th>
+        <th scope="col"><i class="fas fa-user-tie"></i> Subido por</th>
+        <th scope="col"> Acciones</th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block javascript %}
+
+
+
+{% endblock %}

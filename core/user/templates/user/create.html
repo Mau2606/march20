@@ -1,0 +1,117 @@
+{% extends 'form.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block head_form %}
+    <!-- select -->
+    <link rel="stylesheet" href="{% static 'lib/select2-4.0.13/css/select2.min.css' %}">
+    <link rel="stylesheet" href="{% static 'lib/select2-4.0.13/css/select2-bootstrap4.min.css' %}">
+    <script src="{% static 'lib/select2-4.0.13/js/select2.min.js' %}"></script>
+    <script src="{% static 'lib/select2-4.0.13/js/i18n/es.js' %}"></script>
+    <!-- bootstrap switch -->
+    <link rel="stylesheet" href="{% static 'lib/bootstrap4-toggle/css/bootstrap4-toggle.min.css' %}">
+    <script src="{% static 'lib/bootstrap4-toggle/js/bootstrap4-toggle.min.js' %}"></script>
+    <script src="{% static 'user/js/form.js' %}"></script>
+{% endblock %}
+
+{% block form_fields %}
+    <div class="row d-flex flex-wrap">
+        <small class="form-text text-muted w-100 text-right">(*) obligatorio</small>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 {% if form.is_active.name == 'is_active' %}estado{% endif %}">
+            <div class="form-group">
+                <label>{{ form.is_active.label }} (*)</label>
+                {{ form.is_active }}
+                <small class="form-text text-muted">{{ form.is_active.help_text }}</small>
+            </div>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4 col-md-3">
+            <div class="form-group">
+                <label>{{ form.username.label }} (*)</label>
+                {{ form.username }}
+                <small class="form-text text-muted pl-1">{{ form.username.help_text }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <label>{{ form.first_name.label }} (*)</label>
+                {{ form.first_name }}
+                <small class="form-text text-muted">{{ form.first_name.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-6">
+            <div class="form-group">
+                <label>{{ form.last_name.label }} (*)</label>
+                {{ form.last_name }}
+                <small class="form-text text-muted">{{ form.last_name.help_text }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4 col-md-3">
+            <div class="form-group">
+                <label>{{ form.unidad.label }} (*)</label>
+                {{ form.unidad }}
+                <small class="form-text text-muted">{{ form.unidad.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 col-md-3">
+            <div class="form-group">
+                <label>{{ form.cargo.label }} (*)</label>
+                {{ form.cargo }}
+                <small class="form-text text-muted">{{ form.cargo.help_text }}</small>
+            </div>
+        </div>
+        {#        <div class="col-xs-12 col-sm-4 col-md-6">#}
+        {#            <div class="form-group">#}
+        {#                <label>{{ form.email.label }} (*)</label>#}
+        {#                {{ form.email }}#}
+        {#                <small class="form-text text-muted">{{ form.email.help_text }}</small>#}
+        {#            </div>#}
+        {#        </div>#}
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4 col-md-3">
+            <div class="form-group">
+                <label>{{ form.email.label }} (*)</label>
+                {{ form.email }}
+                <small class="form-text text-muted">{{ form.email.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 col-md-3">
+            <div class="form-group">
+                <label>{{ form.fecha_cumple.label }}</label>
+                {{ form.fecha_cumple }}
+                <small class="form-text text-muted">{{ form.fecha_cumple.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 col-md-2">
+            <div class="form-group">
+                <label>{{ form.anexo.label }}</label>
+                {{ form.anexo }}
+                <small class="form-text text-muted">{{ form.anexo.help_text }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-3">
+            <div class="form-group">
+                <label>{{ form.groups.label }} (*)</label>
+                {{ form.groups }}
+                <small class="form-text text-muted pl-1 text-justify">{{ form.groups.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-3">
+            <div class="form-group">
+                <label>{{ form.image.label }}</label>
+                {{ form.image|append_attr:"class:form-control-file" }}
+            </div>
+            <small class="form-text text-muted">{{ form.image.help_text }}</small>
+        </div>
+    </div>
+{% endblock %}

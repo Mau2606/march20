@@ -1,0 +1,74 @@
+{% extends 'list.html' %}
+{% load static %}
+
+{% block filtro %}
+    <div class="float-left pt-1 pr-1 text-bold">
+        {{ formEstado.filtroEstado.label }}:
+    </div>
+    <div class="float-left">
+        {{ formEstado.filtroEstado }}
+    </div>
+{% endblock %}
+
+{% block columns %}
+    <tr>
+        <th scope="col" style="">RIT</th>
+        <th scope="col" style="">Tipo de Plazo</th>
+        <th scope="col" style="">Fecha Ingreso</th>
+        <th scope="col" style="">Fecha Revisión</th>
+        <th scope="col" style="">Estado</th>
+        <th scope="col" style="">Usuario</th>
+        <th scope="col" style="">
+            <div id="divChkAll" style="display: none;">
+                <div class="icheck-success d-inline" data-toggle="tooltip" title="Marcar/Desmarcar Todos">
+                    <input type="checkbox" id="chk_all" name="chk_all">
+                    <label for="chk_all"></label>
+                </div>
+                <div class="icheck-success d-inline">
+                    <input type="checkbox" checked="" id="checkboxSuccess1">
+                    {#                        <label for="checkboxSuccess1">#}
+                    {#                        </label>#}
+                </div>
+            </div>
+        </th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block buttons_list %}
+    <div class="row">
+        <div class="col-md-6">
+            <a href="{{ create_url }}" class="btn btn-primary btn-flat btnTest">
+                <i class="fas fa-plus"></i> Agregar Plazo
+            </a>
+            <a href="{{ list_url }}" class="btn btn-outline-success btn-flat btnTest">
+                <i class="fas fa-sync-alt"></i> Actualizar
+            </a>
+        </div>
+        <div class="col-md-6 text-right" id="btn-submit" style="display: none;">
+            <button type="submit" class="btn btn-outline-success">
+                <i class="fas fa-save"></i> Guardar Revisados
+            </button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript %}
+    <script src="{% static 'plazo/js/list.js' %}"></script>
+    <script>
+        $('form').on('submit', function (e) {
+            e.preventDefault();
+            var parameters = new FormData(this);
+            title = 'Confirmación';
+            content = '¿Estás seguro de Guardar la revisión de los plazos seleccionados?'
+            submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                location.href = '{{ list_url }}';
+            });
+        });
+
+    </script>
+{% endblock %}

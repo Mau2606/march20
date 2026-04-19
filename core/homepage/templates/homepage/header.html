@@ -1,0 +1,48 @@
+{% load static %}
+
+<header id="header" class="fixed-top d-flex align-items-center">
+    <div class="container d-flex justify-content-between">
+
+        <div class="logo">
+            <h1><a href="index.html"><span>March</span> 2.0</a></h1>
+            <!-- Uncomment below if you prefer to use an image logo -->
+            <!-- <a href="index.html"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+        </div>
+
+        <nav id="navbar" class="navbar">
+            <ul>
+                <li><a class="nav-link scrollto active" href="#hero"><span class="bx bx-home-alt"></span>&nbsp;Home</a>
+                </li>
+                <li><a class="nav-link scrollto" href="#buscar"><span class="bx bx-search-alt-2"></span>&nbsp;Buscar</a>
+                </li>
+                <li><a class="nav-link scrollto" href="#imrm-utm"><span class="bx bx-table"></span>&nbsp;Tabla IMRM-UTM</a>
+                </li>
+                <li><a class="nav-link scrollto" href="#linkexternos"><span class="bx bx-link-external"></span>&nbsp;Link
+                    Externos</a></li>
+
+
+                <li>
+                    {% if request.user.is_authenticated %}
+                        <a class="nav-link scrollto" href="{% url 'march:dashboard' %}" title="ir a Panel de Gestión">
+                            <span class="bx bx-user"></span>&nbsp; {{ request.user.shortName }}
+                        </a>
+                    {% else %}
+                        <a class="nav-link scrollto" href="{% url 'login' %}" title="Abrir Sesión">
+                            <span class="bx bx-door-open"></span>&nbsp;Login
+                        </a>
+                    {% endif %}
+                </li>
+                <li>
+                    {% if request.user.is_authenticated %}
+                        <a class="nav-link scrollto" href="{% url 'logout' %}" title="Cerrar Sesión">
+                            <span class='bx bx-power-off bx-sm'></span>
+                        </a>
+                    {% endif %}
+                </li>
+            </ul>
+            <i class="bi bi-list mobile-nav-toggle"></i>
+        </nav>
+        <!-- .navbar -->
+
+    </div>
+</header>

@@ -1,0 +1,332 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>MARCH</title>
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+
+    <!-- Favicons -->
+    <link href="{% static 'img/logo_march.ico' %}" rel="icon">
+    <link href="{% static 'img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="{% static 'vendor/fonts.googleapis.com/css.css' %}" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="{% static 'vendor/animate.css/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+    <link href="{% static 'vendor/select2/css/select2.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'vendor/select2/css/select2-bootstrap-5-theme.min.css' %}" rel="stylesheet"/>
+
+    <link href="{% static 'vendor/datatables1.12.1/css/bootstrap.min.css' %}" rel="stylesheet"/>
+    <link href="{% static 'vendor/datatables1.12.1/css/dataTables.bootstrap5.min.css' %}" rel="stylesheet"/>
+
+    <!-- Template Main CSS File -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    <!-- =======================================================
+    * Template Name: eBusiness - v4.5.0
+    * Template URL: https://bootstrapmade.com/ebusiness-bootstrap-corporate-template/
+    * Author: BootstrapMade.com
+    * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+</head>
+
+<body>
+
+<!-- ======= Header ======= -->
+{% include 'homepage/header.html' %}
+<!-- End Header -->
+
+<!-- ======= hero Section ======= -->
+{% include 'homepage/slide.html' %}
+
+<!-- End Hero Section -->
+
+<main id="main">
+    <form method="post" action="." enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="{{ action }}">
+    </form>
+    <!-- ======= Institucion Section ======= -->
+    {% include 'homepage/buscar.html' %}
+    <!-- End Portfolio Section -->
+
+    <!-- ======= Tabla IMRM - UTM Section ======= -->
+    {% include 'homepage/imrm-utm.html' %}
+
+    <!-- ======= card-link Section ======= -->
+    {% include 'homepage/card-link.html' %}
+    <!-- End Portfolio Section -->
+
+
+</main><!-- End #main -->
+
+<!-- ======= Footer ======= -->
+{% include 'homepage/footer.html' %}
+<!-- ======= End Footer ======= -->
+
+<div id="preloader"></div>
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+        class="bi bi-arrow-up-short"></i></a>
+
+<div class="toast-container">
+    <div aria-live="polite" aria-atomic="true" class="bg-dark position-relative bd-example-toasts"
+         style="z-index: 1056; opacity:0.8;">
+        <div class="toast-container  position-fixed top-50 start-50 translate-middle p-3" id="toastPlacement">
+            <div class="toast  bg-primary" id="liveToast">
+                <div class="toast-body text-white">
+                    <p id="p_body" class="text-white">Mensaje toast</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="infoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-primary" id="infoModalLabel">Bienvenidos a MARCH 2.0 </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="fw-lighter text-justify" style="text-indent: 4em;">
+                    Bienvenidos a esta renovada plataforma desarrollada desde 0,
+                    donde encontrarás las mismas funcionalidades de la anterior versión, con la implementación de
+                    algunas mejoras.
+                </p>
+                <p class="fw-lighter text-justify" style="text-indent: 4em;">
+                    En esta versión tiene de 2 ambientes:
+                </p>
+                <p class="text-justify fw-lighter" style="text-indent: 4em;">
+                    El primero es el “Home”, donde podrá consultar y buscar de forma rápida diversa
+                    información de importancia para las tareas diarias, tales como:
+                </p>
+                <div class="row">
+                    <div class="col-10 offset-1 fw-lighter">
+                        <ul>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle"></i> Buscar <b
+                                    class="text-decoration-underline">instituciones</b>, permitiendo copiar la
+                                información obtenida de la
+                                consulta.
+                            </li>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle-fill"></i> Consultar que <b
+                                    class="text-decoration-underline">Tribunal</b> tienen competencia en familia, según
+                                comuna
+                                seleccionada.
+                            </li>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle"></i> Ver tabla de <b
+                                    class="text-decoration-underline">Ingreso Mínimo Remuneracional Mensual</b> y su
+                                equivalente
+                                a la <b class="text-decoration-underline">Unidad Tributaria Mensual</b> correspondiente
+                                al mes.
+                            </li>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle-fill"></i> <b
+                                    class="text-decoration-underline">Calculadora UTM</b>, que permite la conversión de
+                                Dinero a UTM y
+                                viceversa
+                            </li>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle"></i> Ver <b
+                                    class="text-decoration-underline">links externos</b>, donde encontrará el acceso a
+                                PREVIRED, CMF,
+                                ZIMBRA WEB y otros.
+                            </li>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle-fill"></i> La opción <b
+                                    class="text-decoration-underline">Login</b>, dirige al formulario de inicio de
+                                sesión que
+                                permite el acceso al panel de gestión.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-justify fw-lighter pt-3" style="text-indent: 4em;">
+                    El segundo corresponde al <span
+                        class="fst-italic text-decoration-underline">“panel de gestión”</span>
+                    o <span class="fst-italic text-decoration-underline">“Dashboard”</span> donde podrás encontrar
+                    múltiples funcionalidades, tales como:
+                </p>
+                <div class="row">
+                    <div class="col-10 offset-1 fw-lighter">
+                        <ul>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle"></i> Información general relativa a los
+                                IDs de Zoom respecto de las salas de audiencias,
+                                Ministro de fe y sala de reunión, datos del defensor público, de la cuenta corriente
+                                del tribunal y otros.
+                            </li>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle-fill"></i> Obtener numeros de oficios,
+                                registrar plazos, instituciones
+                            </li>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle"></i> Registro de lecturas de fallo y
+                                guardar minutas
+                            </li>
+                            <li class="pb-1"><i class="bi bi-arrow-right-circle-fill"></i> otros funcionalidades que a
+                                futuro
+                                se irán liberando
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-10 offset-1 fw-lighter mt-2 " style="font-size: 13px;">
+                        <p class="text-justify bg-danger text-warning p-1 m-1">
+                            Los usuarios que quieran acceder al <strong
+                                class="text-decoration-underline">dashboard</strong> deberán ingresar al formulario de
+                            login
+                            utilizando su <span class="text-decoration-underline text-bold"><strong>RUN y la contraseña genérica "123456"</strong></span>.
+                            Se recomienda modificar la contraseña una vez iniciada la sesión.
+                            En caso de no encontrarse registrado o tener problemas al intentar acceder al sistema, por
+                            favor, hablar con el jefe de su unidad o el informático del Tribunal.
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end align-items-end">
+                    <div class="d-flex">
+                        <div class="w-100 h-100 p-2 text-center">
+                            <i class='bx bx-code-block bx-tada bx-flip-horizontal bx-lg text-success'></i>
+                            <h5 class="text-bold p-0 m-0 text-primary text-bold">Mauricio Osses Martínez</h5>
+                            <span class="text-decoration-underline p-0 m-0 text-secondary">Adm. Primero y Desarrollador de SW</span>
+                        </div>
+                    </div>
+                    <div class="">
+                        <img src="{% static 'img/yo.jpeg' %}" style="width: 200px; height: 200px;"
+                             class="rounded float-end"
+                             alt="...">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-between align-items-center bg-opacity-25">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="ocultar">
+                    <label class="form-check-label text-danger" for="ocultar">No volver a mostrar la próxima vez</label>
+                </div>
+                <button type="button" class="btn btn-block btn-outline-success" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Popper.js first, then Bootstrap JS -->
+{#    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js"></script>#}
+
+
+<!-- Vendor JS Files -->
+
+
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/bootstrap/js/popper.min.js' %}"></script>
+<script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+<script src="{% static 'vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'vendor/php-email-form/validate.js' %}"></script>
+<script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+<script src="{% static 'vendor/clipboard/clipboard.min.js' %}"></script>
+<script src="{% static 'vendor/select2/jquery-3.6.0.js' %}"></script>
+<script src="{% static 'vendor/select2/js/select2.min.js' %}"></script>
+
+<script src="{% static 'vendor/datatables1.12.1/js/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'vendor/datatables1.12.1/js/dataTables.bootstrap5.min.js' %}"></script>
+
+
+<!-- Template Main JS File -->
+<script>
+
+
+    let utms_dict = {{ utm_dict|safe }};
+    let imrm_dict = {{ imrm_dict|safe }};
+    let tribunal_dict = '';
+    let inst_dict = '';
+    let pro_dict = '';
+
+    $.ajax({
+        url: window.location.pathname,
+        type: "post",
+        data: {
+            //'action': 'searchdata',
+        }, //parametros
+        dataSrc: "",
+        headers: {
+            //'X-CSRFToken': getCookie('csrftoken')
+        },
+        success: (function (data) {
+            tribunal_dict = data.tribunal_dict;
+            inst_dict = data.institucion_dict;
+            pro_dict = data.profesional_dict;
+            $('#preloader_buscar').hide();
+        })
+    });
+
+    
+
+</script>
+<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/instituciones.js' %}"></script>
+<script src="{% static 'js/tribunal.js' %}"></script>
+<script src="{% static 'js/imrm.js' %}"></script>
+<script src="{% static 'js/calculadora.js' %}"></script>
+<script>
+
+    const clipboard = new ClipboardJS('.btn-copy');
+    const $toast = document.getElementById('liveToast')
+    const option = {autohide: true, delay: 2500};
+    const miToast = new bootstrap.Toast($toast, option)
+
+
+    clipboard.on('success', function (e) {
+        let texto = "<strong><i>\" " + e.text + "\"</i></strong> se ha copiado  con éxito al portapapeles"
+        //console.log(texto);
+        document.getElementById('p_body').innerHTML = texto
+        e.clearSelection()
+        miToast.show()
+    });
+    clipboard.on('error', function (e) {
+        console.log(e);
+    });
+
+
+    const $btn_instituciones = document.getElementById('busca_ins')
+    const $btn_tribunales = document.getElementById('busca_tri')
+
+
+    $btn_instituciones.addEventListener('click', () => {
+        $('#buscar button:last-child').removeClass('active')
+        $('#nav-tabContent div:last-child').removeClass('show active')
+        $('#buscar button:first-child').addClass('active')
+        $('#nav-tabContent div:first-child').addClass('show active')
+    });
+
+    $btn_tribunales.addEventListener('click', () => {
+        $('#buscar button:first-child').removeClass('active')
+        $('#nav-tabContent div:first-child').removeClass('show active')
+        $('#buscar button:last-child').addClass('active')
+        $('#nav-tabContent div:last-child').addClass('show active')
+    });
+
+    let popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+    let popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+        return new bootstrap.Popover(popoverTriggerEl);
+    })
+
+    let tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    let tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+{% extends 'list2.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+
+{% block content %}
+    <form method="post" action="." enctype="multipart/form-data">
+        <input type="hidden" name="action" value="{{ actionList }}">
+        {% csrf_token %}
+        <div class="card card-default">
+            <div class="card-header pb-1 pt-2">
+                <div class="d-flex justify-content-between">
+                    <h3 class="card-title text-bold {{ color_title }} ">
+                        <i class="{{ icon }}"></i>&nbsp;&nbsp;{{ title }}
+                    </h3>
+                    <div class="filtro">
+
+                        <div class="form-row align-items-center">
+                            <div class="d-flex justify-content-center align-items-center mx-1">
+                                <label class="form-label mx-1">{{ formfilter.filtroMateria.label }}: </label>
+                                {{ formfilter.filtroMateria }}
+                            </div>
+                            <div class="d-flex justify-content-center align-items-center mx-1">
+                                <label class="form-label mx-1">{{ formfilter.filtroDate.label }}: </label>
+                                {{ formfilter.filtroDate }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table" id="data">
+                    <thead>
+                    <tr>
+                        <th scope="col" style="">RIT</th>
+                        <th scope="col" style="">Ingresado el</th>
+                        <th scope="col" style="">Forma Ingreso</th>
+                        <th scope="col" class="text-center" style="">Puig</th>
+                        <th scope="col" style="width:3rem;">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="selTodosRit" name="selTodosRit">
+                                <label class="custom-control-label" for="selTodosRit" data-toggle="tooltip"  title="Seleccionar/ Deseleccionar todos"></label>
+                            </div>
+                        </th>
+                        <th scope="col" style="width:4rem;">
+{#                            <button type="button" class="btn btn-danger btn-xs rounded-circle eliminar" data-toggle="tooltip"  title="Eliminar todos"#}
+{#                                    data-id="${row.id}" data-nombre="a"><i class="fas fa-trash"></i></button>#}
+                        </th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer text-center">
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="d-flex flex-grow-1 justify-content-center">
+                        <a href="{{ list_url }}" class="btn btn-outline-success rounded-pill m-1">
+                            <i class="fas fa-sync-alt"></i> Actualizar
+                        </a>
+                        <button type="button" class="btn btn-primary rounded-pill m-1" data-toggle="modal"
+                                data-target="#modalForm">
+                            <i class="fas fa-plus"></i> Ingresar Causa
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <button type="submit" class="btn btn-outline-success rounded-pill m-1">
+                            <i class="fas fa-paper-plane"></i> Derivar causas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+{% endblock %}
+
+{% block modalForm %}
+    <div class="d-flex flex-wrap justify-content-around flex-column">
+        <div class="form-group">
+            <label class="form-label">
+                <span class="fas fa-barcode"></span>&nbsp;
+                {{ form.rit.label }}
+            </label>
+            <div class="input-group rounded d-flex nowrap">
+                {{ form.rit|append_attr:"class:form-control-sm" }}
+
+            </div>
+            <small class="form-text text-muted text-warning w-100">{{ form.rit.help_text }}</small>
+        </div>
+        <div class="d-flex flex-wrap justify-content-start">
+            <div class="form-group">
+                <label class="form-label">
+                    <span class="fas fa-filter"></span>&nbsp;
+                    {{ form.forma_ingreso.label }}
+                </label>
+                {{ form.forma_ingreso }}
+                <small class="form-text text-muted text-warning w-100">{{ form.forma_ingreso.help_text }}</small>
+            </div>
+            <div class="form-group ml-3">
+                <label class="form-label">
+                    <span class="fas fa-signal"></span>&nbsp;
+                    {{ form.evaluacion_puig.label }}
+                </label>
+                {{ form.evaluacion_puig }}
+                <small class="form-text text-muted text-warning w-100">{{ form.evaluacion_puig.help_text }}</small>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">
+                <span class="far fa-eye"></span>&nbsp;
+                {{ form.notas_publico.label }}
+            </label>
+            {{ form.notas_publico }}
+            <small class="form-text text-muted text-white-50 w-100">{{ form.notas_publico.help_text }}</small>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block javascript %}
+    <script src="{% static 'publico/js/add.js' %}"></script>
+    <script>
+
+
+        new GijgoDatePicker(document.getElementById("id_filtroDate"), {
+            uiLibrary: 'bootstrap4',
+            iconsLibrary: 'fontawesome',
+            weekStartDay: 1,
+            size: 'small',
+            width: 125,
+            locale: 'es-es', // español
+            format: format_Date,
+            calendarWeeks: false,
+            disableDaysOfWeek: [0],
+            value: today,
+            maxDate: moment().add(1, 'd').format('DD/MM/YYYY'),
+            close: function (e) {
+                listado.tabla(e.target.value, $selectMateria.value)
+            }
+        });
+
+        $('#modal_form, form:first', ).on('submit', function (e) {
+            e.preventDefault();
+            let parameters = new FormData(this);
+            let title = 'Confirmación';
+            let content = '¿Estás seguro de Guardar la revisión de los plazos seleccionados?'
+            submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                location.href = '{{ list_url }}';
+            });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,262 @@
+{% extends 'list.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block head_list %}
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.13.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.1/jquery-ui.js"></script>
+
+{% endblock %}
+
+
+{% block columns %}
+    <tr>
+        <th scope="col"><i class="far fa-clock"></i> Hora</th>
+        <th scope="col"><i class="fas fa-cube"></i> Bloques</th>
+        <th scope="col"><i class="fas fa-sort-alpha-down"></i> Tipos RITs</th>
+        <th scope="col"><i class="fas fa-list-ol"></i> Tipos Aud.</th>
+        <th scope="col"><i class="fas fa-list"></i> Complejidad juicio</th>
+        <th scope="col"><i class="fas fa-tasks"></i> Clasificación</th>
+        <th scope="col">Detalle</th>
+    </tr>
+{% endblock %}
+
+{% block filtro %}
+    <div class="d-flex justify-content-between">
+        <div class="mx-5 text-secondary">Tipo sala: <strong class="text-info">{{ criterio.tipo }}</strong></div>
+
+        <div class="mx-5 text-secondary">Nombre Criterio Sala:
+            <strong class="text-info">
+                {% filter upper %}
+                    {{ criterio.nombre }}
+                {% endfilter %}
+            </strong>
+
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block buttons_list %}
+
+    <button type="button" class="btn btn-primary new-block"><i class="fas fa-plus"></i> Agregar Bloque</button>
+    <button type="button" onclick="listBlock.tabla()" class="btn btn-success">
+        <i class="fas fa-sync-alt"></i> Actualizar
+    </button>
+    <a href="{{ criterio_url }}" class="btn btn-default">
+        <i class="fas fa-undo-alt"></i> Volver a Criterio
+    </a>
+    <hr/>
+
+
+{% endblock %}
+{% block javascript %}
+    <!-- Modal -->
+    <div class="modal fade" id="myModalBlock" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog"
+         aria-labelledby="myModalBlock"
+         aria-hidden="true">
+        <form id="frmBlock" enctype="multipart/form-data" method="post">
+            {% csrf_token %}
+            <input type="hidden" id="action" name="action" value="saveblock"/>
+
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header text-primary">
+                        <h5 class="modal-title" id="exampleModalLabel">
+                            <b><i class="fas fa-cube"></i> Agregar Bloque</b>
+                        </h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div style="display: none">{{ form.criterio }}</div>
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="flex-fill text-center">Tipo sala: <strong class="text-info"
+                                                                                  id="tipo_sala">{{ criterio.tipo }}</strong>
+                            </div>
+                            <div class="flex-fill  text-center">Nombre Criterio Sala:
+                                <strong class="text-info">
+                                    {% filter upper %}
+                                        {{ criterio.nombre }}
+                                    {% endfilter %}
+                                </strong></div>
+                        </div>
+                        <hr class="py-0">
+                        <!-- div hora y bloques -->
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class=" col-xs-12 col-sm-5 col-md-5 col-lg-4 flex-fill">
+                                <div class="form-group">
+                                    <label class="form-label font-weight-bolder">
+                                        <i class="fas fa-clock"></i> {{ form.hora_inicio.label }}:
+                                    </label>
+                                    {{ form.hora_inicio }}
+                                </div>
+                            </div>
+                            <div class=" col-xs-12 col-sm-5 col-md-5 col-lg-4 flex-fill p-2">
+                                <div class="form-group">
+                                    <label class="form-label font-weight-bolder">
+                                        <i class="fas fa-cubes"></i> {{ form.nro_bloques.label }}
+                                    </label>
+                                    {{ form.nro_bloques }}
+                                </div>
+                            </div>
+                        </div>
+                        <!-- div Tipos de Audiencias -->
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="flex-fill p-2">
+                                <!-- tipos de audiencias -->
+                                <div class="form-group">
+                                    <label class="form-label font-weight-bolder text-info">
+                                        <i class="fas fa-gavel"></i> {{ form.tipos_audiencias.label }}
+                                    </label>
+                                    <div id="divTipoAud"
+                                         class="d-flex justify-content-center btn-group btn-group-sm btn-group-toggle sortable"
+                                         data-toggle="buttons">
+                                        {% for tipo in form.tipos_audiencias %}
+                                            <label class="btn btn-outline-info m-1 " data-toggle="tooltip"
+                                                   for="{{ tipo.id_for_label }}" title="Aud. {{ tipo.choice_label }}">
+                                                {{ tipo.choice_label }}
+                                                {{ tipo.tag }}
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                    <small class="form-text text-muted text-center">{{ form.tipos_audiencias.help_text }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- div letras -->
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="flex-fill p-2">
+                                <div class="form-group">
+                                    <div class="custom-control custom-switch custom-switch-off-light custom-switch-on-danger">
+                                        <input type="checkbox" class="custom-control-input" id="selAllLetras">
+                                        <label class="form-label font-weight-bolder text-danger custom-control-label"
+                                               for="selAllLetras">
+                                            {{ form.letras_rit.label }}
+                                        </label>
+                                    </div>
+                                    <div id="divLetras"
+                                         class="d-flex justify-content-center btn-group btn-group-sm btn-group-toggle sortable"
+                                         data-toggle="buttons">
+                                        {% for letra in form.letras_rit %}
+                                            <label class="btn btn-outline-danger m-1 " data-toggle="tooltip"
+                                                   for="{{ letra.id_for_label }}" title="RIT {{ letra.choice_label }}">
+                                                {{ letra.choice_label }}
+                                                {{ letra.tag }}
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                    <small class="form-text text-muted text-center">
+                                        {{ form.tipos_audiencias.help_text }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- div Complejidad de juicio-->
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="flex-fill p-2 ">
+                                <div class="form-group" id="complejidad">
+                                    <label class="form-label font-weight-bolder"><i
+                                            class="fas fa-project-diagram"></i> {{ form.complejidad_juicio.label }}
+                                    </label>
+                                    <div id="divComplejidad"
+                                         class="d-flex justify-content-center btn-group btn-group-sm btn-group-toggle sortable"
+                                         data-toggle="buttons">
+
+                                        {% for complejidad in form.complejidad_juicio %}
+                                            <label class="btn btn-outline-dark m-1"
+                                                   for="{{ complejidad.id_for_label }}">
+                                                {{ complejidad.choice_label }}
+                                                {{ complejidad.tag }}
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                    <small class="form-text text-muted text-center">{{ form.complejidad_juicio.help_text }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- div Clasificación -->
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="flex-fill p-2">
+                                <div class="form-group" id="clasificacion">
+                                    <label class="form-label font-weight-bolder text-primary">
+                                        <i class="fab fa-buromobelexperte"></i>
+                                        {{ form.clasificacion.label }}
+                                    </label>
+                                    <div id="divClasificacion"
+                                         class="btn-group btn-group-sm btn-group-toggle sortable mt-1 d-flex justify-content-center"
+                                         data-toggle="buttons">
+
+                                        {% for tipo in form.clasificacion %}
+                                            <label class="btn btn-outline-primary m-1"
+                                                   for="{{ tipo.id_for_label }}">
+                                                {{ tipo.choice_label }}
+                                                {{ tipo.tag }}
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                    <small class="form-text text-muted text-center">{{ form.clasificacion.help_text }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-between">
+                        <div class="col">
+                            <button type="button" class="btn btn-outline-secondary btn-block"
+                                    data-dismiss="modal">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-save"></i> Guardar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        var criterio_id = {{ criterio.id }}
+            $(function () {
+                $('#id_criterio').val(criterio_id)
+                let modal_block = $('#myModalBlock');
+
+                $(".sortable").sortable();
+                $(".sortable").disableSelection();
+                $('[data-toggle="tooltip"]').tooltip();
+
+                modal_block.on('hidden.bs.modal', function (event) {
+                    $(this).find('form').trigger('reset');
+                    $('#id_criterio').val(criterio_id);
+                    listBlock.resetFormBlock();
+                });
+
+                $('form').on('submit', function (e) {
+                    e.preventDefault();
+                    let parameters = new FormData(this);
+                    title = 'Confirmación';
+                    content = '¿Estás seguro de agregar este bloque?'
+                    submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                        modal_block.modal('hide');
+                        listBlock.resetFormBlock();
+                        $('#id_criterio').val(criterio_id);
+                        listBlock.tabla();
+                    });
+                });
+
+            })
+
+
+    </script>
+    <script src="{% static 'criterio/js/block.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'list.html' %}
+
+{% load static %}
+{% block head_list %}
+     <script src="{% static 'ninez/js/list.js' %}"></script>
+{% endblock %}
+
+{% block columns %}
+    <tr class="text-center">
+        <th scope="col"><i class="fas fa-barcode"></i> RIT</th>
+        <th scope="col"><i class="fas fa-child"></i> NNA</th>
+        <th scope="col"><i class="far fa-calendar-plus"></i> Fecha Aud o Res</th>
+        <th scope="col"><i class="fas fa-map-signs"></i> Línea de Acción</th>
+        <th scope="col"><i class="fas fa-user-tie"></i> C. T.</th>
+        <th scope="col"><i class="fas fa-tasks"></i> Opciones</th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block javascript %}
+
+{% endblock %}

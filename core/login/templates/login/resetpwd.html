@@ -1,0 +1,92 @@
+{% extends 'login/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+    <div class="login-box">
+
+        <div class="card">
+            <div class="card-header text-center">
+
+                <h1 class="h1 text-primary">
+                    <a class="" href="{% url 'index' %}">
+                        <img src="{% static 'img/logo_march.png' %}" alt="AdminLTE Logo"
+                             class="brand-image img-circle "
+                             style=" width: 64px; height: 64px;">
+                        <b>MARCH</b> - LTE
+                    </a>
+                </h1>
+            </div>
+            <div class="card-body login-card-body">
+                <p class="login-box-msg text-secondary"><strong>Reseteo de contraseña</strong></p>
+
+                <form action=".." method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}"/>
+                    <div class="input-group mb-3">
+                        {{ form.username }}
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-id-card"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success btn-block">
+                                <i class="fas fa-envelope"></i> <b>Enviar</b></button>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                </form>
+            </div>
+            <!-- /.login-card-body -->
+            <div class="card-footer">
+                <div class="row">
+                    <div class="text-center col-sm-6">
+                        <a class="btn btn-xs btn-outline-info btn-block" href="{% url 'index' %}"><i class="fas fa-home"></i> Volver</a>
+                    </div>
+                    <div class="text-center col-sm-6">
+                        <a class="btn btn-xs btn-outline-primary btn-block" href="{% url 'login' %}"><i class="fas fa-lock"></i> Login </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="application/javascript">
+            $(function () {
+                //$("form input").rut({formatOn: 'keyup'});
+
+                $('form').on('submit', function (e) {
+
+                    e.preventDefault();
+                    var parameters = new FormData(this);
+                    title = 'Confirmación';
+                    content = '¿Estás seguro de resetear tu contraseña?'
+                    submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                        Swal.fire({
+                            title: 'E-mail enviado correctamente',
+                            html: 'Por favor, siga las instrucciones enviadas a su correo electrónico para restablecer su contraseña',
+                            icon: 'success',
+                            timer: 6000,
+                            timerProgressBar: true,
+                            didOpen: () => {
+                                Swal.showLoading()
+                                const b = Swal.getHtmlContainer().querySelector('b')
+                                timerInterval = setInterval(() => {
+                                    b.textContent = Swal.getTimerLeft()
+                                }, 100)
+                            },
+                            willClose: () => {
+                                location.href = '/';
+                            }
+                        }).then((result) => {
+
+                        });
+                    });
+                });
+
+            })
+        </script>
+
+    </div>
+{% endblock %}

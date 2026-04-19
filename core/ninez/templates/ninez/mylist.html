@@ -1,0 +1,31 @@
+{% extends 'list.html' %}
+
+{% load static %}
+{% block head_list %}
+    <link rel="alternate" media="print" href="{% static 'ninez/css/style-print.css'%}" />
+    <script src="{% static 'ninez/js/mylist.js' %}"></script>
+{% endblock %}
+
+{% block columns %}
+
+    <tr class="text-center">
+        <th scope="col"><i class="fas fa-barcode"></i> RIT</th>
+        <th scope="col"><i class="fas fa-child"></i> NNA</th>
+        <th scope="col"><i class="far fa-calendar-plus"></i> Fecha Aud o Res</th>
+        <th scope="col"><i class="fas fa-map-signs"></i> Línea de Acción</th>
+        <th scope="col"><i class="fa-duotone fa-hexagon-exclamation"></i> Art. 80 Bis</th>
+        <th scope="col"><i class="fas fa-tasks"></i> Opciones</th>
+
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block javascript %}
+
+</script>
+
+{% endblock %}

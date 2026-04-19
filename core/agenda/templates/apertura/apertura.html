@@ -1,0 +1,330 @@
+{% extends 'list.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block head_list %}
+    <!-- bootstrap switch -->
+    <link rel="stylesheet" href="{% static 'lib/bootstrap4-toggle/css/bootstrap4-toggle.min.css' %}">
+    <script src="{% static 'lib/bootstrap4-toggle/js/bootstrap4-toggle.min.js' %}"></script>
+    <style>
+        .toggle.ios, .toggle-on.ios, .toggle-off.ios {
+            border-radius: 20rem;
+        }
+
+        .toggle.ios .toggle-handle {
+            border-radius: 20rem;
+        }
+    </style>
+{% endblock %}
+
+
+{% block content %}
+    <div class="card card-default" style="min-height: 500px;">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class='{{ icon }}'></i> {{ title }}
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="d-flex align-content-between justify-content-around flex-wrap">
+                <form>
+                    <div class="form-row align-items-center">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="{{ action }}">
+                        <div class="row">
+                            <div class="col-md-3 col-sm-3 col-xs-12 ">
+                                <div class="form-group">
+                                    <label class="col-form-label-sm">{{ formOpen.fecha.label }}</label>
+                                    {{ formOpen.fecha|append_attr:"readonly" }}
+                                </div>
+                            </div>
+                            <div class="col-md-7 col-sm-8 col-xs-12">
+                                <div class="form-group">
+                                    <label class="col-form-label-sm w-100">{{ formOpen.sala.label }}</label>
+                                    <div class="btn-group btn-group-sm btn-group-toggle" data-toggle="buttons">
+                                        {% for radio in formOpen.sala %}
+                                            <label class="btn btn-outline-primary" for="{{ radio.id_for_label }}">
+                                                {{ radio.tag }}
+                                                {{ radio.choice_label }}
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-sm-12 col-xs-12 text-sm-center text-xs-center">
+
+                                <div class="form-group">
+                                    <label class="col-form-label-sm w-100 text-white">c</label>
+                                    <button type="submit" id="btnConsultar" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-search-location"></i> Consultar
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="table-responsive-sm w-100" id="divTabla" style="font-size: small; display: none;">
+                    <div class="row">
+                        <div class="col-sm-12 mt-3" id="spanCriterio" style="display: none;">
+                            <!--TIPO SALA: <span class="text-primary text-bold" ></span>-->
+                        </div>
+                    </div>
+                    <form method="post" action="." enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="d-flex justify-content-between flex-wrap align-items-end w-100 border-top py-1">
+                                <h3 class="text-muted ml-3" id="emSala"></h3>
+                                <h3 class="text-muted ml-3" id="emFecha"></h3>
+                                <input type="checkbox" checked data-toggle="toggle" id="ckModeAgenda"
+                                       data-on="Agenda" data-off="Criterio" class="mr-3"
+                                       data-onstyle="outline-info" data-style="ios"
+                                       data-offstyle="outline-primary" data-width="100" data-height="40">
+                            </div>
+
+                        </div>
+                        <table id="tbSala" class="table table-sm table-condensed table-hover table-striped">
+                            <thead>
+                            <tr>
+                                <th scope="col" style="width: 10%;" class="bg-secondary align-middle"><i class="fas fa-cog"></i>
+                                    Acciones
+                                </th>
+                                <th scope="col" style="width: 5%;" class="bg-secondary align-middle"><i class="far fa-clock"></i>
+                                    Hora
+                                </th>
+                                <th scope="col" style="width: 10%;" class="bg-secondary align-middle">Estado</th>
+                                <th scope="col" style="width: 15%;" class="bg-secondary align-middle"><i class="fas fa-barcode"></i>
+                                    RIT
+                                </th>
+                                <th scope="col" class="bg-blue align-middle"><i class="fas fa-sort-alpha-down"></i> Letras</th>
+                                <th scope="col" class="bg-blue align-middle"><i class="fas fa-list-ol"></i> Tipos Audiencias</th>
+                                <th scope="col" class="bg-blue align-middle"><i class="fas fa-list"></i> Complejidad</th>
+                                <th scope="col" class="bg-blue align-middle"><i class="fas fa-tasks"></i> Clasificación</th>
+                                <th scope="col">Tipo de Sala</th>
+                                <th scope="col" style="width: 13%;" class="bg-cyan align-middle">Tipo Audiencia</th>
+                                <th scope="col" class="bg-cyan align-middle"><i class="fas fa-file-contract"></i> Criterios</th>
+                                <th scope="col" style="width: 10%;" class="bg-cyan align-middle"><i class="fas fa-user-tie"></i> Sala abierta por</th>
+                                <th scope="col" style="width: 12%;" class="bg-cyan align-middle"><i class="fas fa-user-tie"></i> Aud. Agendada por</th>
+                            </tr>
+                            </thead>
+                        </table>
+                        <div class="row">
+                            <div class="col-sm-12 mt-3">
+                                <button type="button" id="btnModelOpen" class="btn btn-block btn-outline-success" style="display:none;">
+                                    <i class="fas fa-door-open"></i> Abrir sala
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal Criterio -->
+    <div class="modal fade" id="modalOpenRoom" data-backdrop="static" data-keyboard="false" tabindex="-1"
+         aria-labelledby="modalOpenRoomLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-bold text-success" id="modalOpenRoomLabel"><i class="fas fa-sign"></i>
+                        Asignación de criterios</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="min-height: 500px;">
+                    <div class="d-flex justify-content-around flex-wrap">
+                        <h3 class="text-muted">SALA: <span class="text-bold text-info" id="spSala"></span></h3>
+                        <h3 class="text-muted">DÍA: <span class="text-bold text-info" id="spDia"></span></h3>
+                    </div>
+                    <div class="d-flex justify-content-around flex-wrap mt-4">
+                        <form class="form-inline">
+                            <div class="row">
+                                <div class="form-group mx-1 my-sm-1">
+                                    <label class="form-label">Tipo de Sala: </label>
+                                    <select id="selTipoSala" class="form-control mx-1"></select>
+                                </div>
+                                <div class="form-group mx-1 my-sm-1">
+                                    <label class="form-label">Criterio: </label>
+                                    <select id="selCriterio" class="form-control mx-1">
+                                        <option value="">Seleccione Criterio</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <form id="fmrCriterios" action="." enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <input type="hidden" name="action" value="open_sala"/>
+                        <input type="hidden" name="criSala" id="criSala" value=""/>
+                        <input type="hidden" name="criDia" id="criDia" value=""/>
+                        <input type="hidden" name="tipoCriterio" id="tipoCriterio" value=""/>
+                        <div class="d-flex justify-content-center flex-wrap m-3">
+                            <div class="table-responsive" id="divTbCriterio">
+                                <table id="tbCriterio" class="table table-sm table-condensed table-striped ">
+                                    <thead>
+                                    <tr>
+                                        <th scope="col">Hora</th>
+                                        <th scope="col">Bloques</th>
+                                        <th scope="col">Letras</th>
+                                        <th scope="col">Tipo Audiencias</th>
+                                        <th scope="col">Complejidad</th>
+                                        <th scope="col">Clasificación</th>
+                                    </tr>
+                                    </thead>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div class="d-flex justify-content-center align-content-center">
+                            <button type="submit" class="btn btn-outline-primary" id="btnGuardar" style="display:none;">
+                                <span class="fa fa-save"></span> Guardar
+                            </button>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal RIT -->
+    <div class="modal fade" id="modalRit" data-backdrop="static" data-keyboard="false" tabindex="-1"
+         aria-labelledby="modalRitLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form id="fmrAddRIT" action="." enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_rit"/>
+                <input type="hidden" name="id" value="0"/>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-bold text-primary" id="modalRitLabel"><i class="fas fa-sign"></i>
+                            Ingresar/Modificar RIT</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="d-flex justify-content-around flex-wrap" id="infoRIT">
+                            <h4 class="text-muted">Sala: <span class="text-secondary text-bold">X</span></h4>
+                            <h4 class="text-muted">Día: <span class="text-secondary text-bold">XX-XX-XXX</span></h4>
+                            <h4 class="text-muted">Hora: <span class="text-secondary text-bold">XX:XX</span></h4>
+                        </div>
+                        <div class="d-flex justify-content-center flex-wrap m-3">
+                            <div class="col-sm-8">
+                                <div class="form-group w-100">
+                                    <label class="col-form-label-sm text-primary w-100">{{ formRIT.rit.label }}:</label>
+                                    <div class="float-left ">
+                                        <div class="float-left">{{ formRIT.rit.0 }}</div>
+                                        <div class="float-left">{{ formRIT.rit.1 }}</div>
+                                        <div class="float-left">{{ formRIT.rit.2 }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8 mt-1">
+                                <div class="form-group w-100">
+                                    <label class="col-form-label-sm text-primary w-100">{{ formRIT.tipo_audiencia_prog.label }}:</label>
+                                    <div class="float-left w-100">
+                                        {{ formRIT.tipo_audiencia_prog }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-outline-primary" id="btnAddRIT">
+                            <span class="fa fa-save"></span> Asignar
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script type="application/javascript">
+        let feriados = {{ feriados|safe }};
+        let criterios = {{ criterios|safe }};
+        var format_Date = "dd-mm-yyyy";
+        var today = moment().format('DD-MM-YYYY');
+        {#        {% if form.errors %}#}
+        {#            var errors = '';#}
+        {#            {% for field in form %}#}
+        {#                {% for error in field.errors %}#}
+        {#                    errors += '{{  error }}\n';#}
+        {#                {% endfor %}#}
+        {#            {% endfor %}#}
+        {#            {% for error in form.non_field_errors %}#}
+        {#                errors += '{{  error }}\n';#}
+        {#            {% endfor %}#}
+        {#        {% endif %}#}
+
+    </script>
+
+
+    <script src="{% static 'apertura/js/index.js' %}"></script>
+
+
+{% endblock %}
+
+{% block javascript %}
+    <script>
+
+        let modalOpenRoom = $('#modalOpenRoom');
+        let modalRIT = $('#modalRit');
+
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+            $('#ckModeAgenda').change(function () {
+                tabla.tablaDiaVisible(tbDia);
+            })
+        })
+
+        modalOpenRoom.on('hidden.bs.modal', function (event) {
+            $(this).find('form').trigger('reset');
+        });
+
+        modalRIT.on('hidden.bs.modal', function (event) {
+            $(this).find('form').trigger('reset');
+        });
+
+        $('#fmrCriterios').on('submit', function (e) {
+            e.preventDefault();
+            document.getElementById('tipoCriterio').value = $('#selTipoSala').val() == 'PIFAX' ? 1 : $('#selTipoSala').val() == 'MIXTA' ? 3 : 2;
+            let parameters = new FormData(this);
+            title = 'Confirmación';
+            content = '¿Estás seguro de guardar?'
+            submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                tabla.tablaDiaSala(document.getElementById('fecha_audiencia').value, $("#criSala").val())
+                modalOpenRoom.modal('hide');
+            });
+        });
+
+        $('#fmrAddRIT').on('submit', function (e) {
+            e.preventDefault();
+            //document.getElementById('tipoCriterio').value = $('#selTipoSala').val() == 'PIFAX' ? 1 : $('#selTipoSala').val() == 'MIXTA' ? 3 : 2;
+            let parameters = new FormData(this);
+            title = 'Confirmación';
+            content = '¿Estás seguro de guardar RIT?'
+            submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                tabla.tablaDiaSala(fecha, sala);
+                modalRIT.modal('hide');
+            });
+        });
+
+
+    </script>
+
+{% endblock %}

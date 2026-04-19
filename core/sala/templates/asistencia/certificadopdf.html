@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+
+        * {
+            color: black;
+        }
+
+        body {
+            font-family: "Roboto", "Lucida Grande", Verdana, Arial, sans-serif;
+            font-size: 12px;
+            padding: 0;
+            margin: 0;
+            color: black;
+        }
+
+        @page {
+            size: 8.5in 13in; /* Change from the default size of A4 */
+            margin: 1.0cm 2cm 2.0cm 1.5cm; /* Set margin on each page */
+        }
+
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+          integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="col-9 text-center p-0 m-0">
+        <div class="d-flex justify-content-between p-0 m-0 mb-3">
+            <div class="text-left mt-3">
+                <img src="{% static 'img/direccion.png' %}" style="">
+            </div>
+            <div class="text-right mr-3">
+                <img src="{% static 'img/logo.png' %}">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-9 text-center pt-5"
+         style='background-image: url("{% static 'img/fondo-logo.png' %}");background-repeat: no-repeat; background-position:center center;'>
+        <div class="col-12">
+            <h2><span class="border-bottom font-weight-bolder"><u>Certificado de Asistencia</u></span></h2>
+        </div>
+
+        <div class="col-11 text-justify pt-5">
+            <p style="font-size: 22px; text-indent: 40px;">Con esta fecha, se extiende certificado de asistencia a
+                petición de la persona
+                que a continuación se individualiza:</p>
+        </div>
+
+        <div class="d-flex justify-content-around pt-5">
+            <div class="col-3 text-left">Nombre</div>
+            <div class="col-1">:</div>
+            <div class="col-8 w-100 text-left font-weight-bolder" style="font-size: 16px;">{{ cert.nombres_certificado }}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-around pt-5">
+            <div class="col-3 text-left">RUN</div>
+            <div class="col-1">:</div>
+            <div class="col-8 w-100 text-left font-weight-bolder" style="font-size: 16px;"> {{ cert.run_certificado }}</div>
+        </div>
+
+        <div class="d-flex justify-content-around pt-5">
+            <div class="col-3 text-left">Causa RIT</div>
+            <div class="col-1">:</div>
+            <div class="col-8 w-100 text-left font-weight-bolder" style="font-size: 16px;">{{ cert.rit_certificado }}</div>
+        </div>
+
+        <div class="d-flex justify-content-around pt-5">
+            <div class="col-3 text-left">Hora de retiro</div>
+            <div class="col-1">:</div>
+            <div class="col-8 w-100 text-left font-weight-bolder" style="font-size: 16px;">{{ cert.hora_retiro}} Horas</div>
+        </div>
+
+        <div class="d-flex justify-content-around pt-5">
+            <div class="col-3 text-leftr">Para presentar en</div>
+            <div class="col-1">:</div>
+            <div class="col-8 w-100 text-left font-weight-bolder" style="font-size: 16px;">{{ cert.presentado }}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-around pt-5">
+            <div class="col-3 text-left">Fecha de Emisión</div>
+            <div class="col-1">:</div>
+            <div class="col-8 w-100 text-left font-weight-bolder" style="font-size: 16px;">{{ cert.fecha_add }}</div>
+        </div>
+
+        <div class="d-flex justify-content-around pt-5 mt-5">
+            <div></div>
+            <div>
+                <img src="{% static 'img/timbre-tribunal.png' %}" style="width: 100px; height: 100px">
+            </div>
+        </div>
+
+        <div class="d-flex flex-column">
+            <div style="font-size: 18px;"><strong>{{ cert.funcionario.full_name }}</strong></div>
+            <div class="pt-2" style="font-size: 18px;">Administrativo - U. {{ cert.funcionario.unidad }}</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

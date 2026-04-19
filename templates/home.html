@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>{{ title }}</title>
+   <link rel="shortcut icon" type="image/ico" href="{% static 'img/logo_march.ico' %}"/>
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{% static 'lib/adminlte-3.1.0/plugins/fontawesome-free/css/all.min.css' %}">
+    <!-- overlayScrollbars -->
+    <link src="{% static 'lib/adminlte-3.1.0/plugins/bootstrap-4.6.0-dist/css/bootstrap.min.css' %}">
+
+
+    <link rel="stylesheet"
+          href="{% static 'lib/adminlte-3.1.0/plugins/overlayScrollbars/css/OverlayScrollbars.min.css' %}">
+
+    <!-- Theme style -->
+    <link rel="stylesheet" href="{% static 'lib/adminlte-3.1.0/css/adminlte.min.css' %}">
+    <!-- icheck-bootstrap -->
+    <link rel="stylesheet" href="{% static 'lib/adminlte-3.1.0/plugins/icheck-bootstrap/icheck-bootstrap.min.css' %}">
+
+    <script src="{% static 'lib/adminlte-3.1.0/plugins/jquery/jquery.min.js' %}"></script>
+    <!-- gijgo 2.0-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script src="{% static 'lib/gijgo2/js/core.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'lib/gijgo2/css/core.css' %}">
+
+    <!-- Bootstrap 4 -->
+    <script src="{% static 'lib/adminlte-3.1.0/plugins/bootstrap-4.6.0-dist/js/bootstrap.bundle.min.js' %}"></script>
+{#    <script src="{% static 'lib/adminlte-3.1.0/plugins/bootstrap-4.6.0-dist/js/popper.min.js' %}"></script>#}
+    <!-- overlayScrollbars -->
+    <script src="{% static 'lib/adminlte-3.1.0/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js' %}"></script>
+    <!-- AdminLTE App -->
+    <script src="{% static 'lib/adminlte-3.1.0/js/adminlte.min.js' %}"></script>
+    <!-- sweetalert2 -->
+    <link rel="stylesheet" href="{% static 'lib/sweetalert2-11.1.5/sweetalert2.min.css' %}">
+    <script src="{% static 'lib/sweetalert2-11.1.5/sweetalert2.min.js' %}"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!-- Jquery Confirm -->
+    <link rel="stylesheet" href="{% static 'lib/jquery-confirm-v3.3.4/jquery-confirm.min.css' %}">
+    <script src="{% static 'lib/jquery-confirm-v3.3.4/jquery-confirm.min.js' %}"></script>
+    <!-- moment -->
+    <script src="{% static 'lib/adminlte-3.1.0/plugins/moment/moment.min.js' %}"></script>
+    <script src="{% static 'lib/adminlte-3.1.0/plugins/moment/locale/es.js' %}"></script>
+    <!-- tempus dominus bs 4 -->
+    <link rel="stylesheet" href="{% static 'lib/adminlte-3.1.0/plugins/daterangepicker/daterangepicker.css' %}">
+    <script src="{% static 'lib/adminlte-3.1.0/plugins/daterangepicker/daterangepicker.js' %}"></script>
+     <!-- Gijgo 2.0 -2023 -->
+    <link rel="stylesheet" href="{% static 'lib/gijgo2/css/datepicker.css' %}">
+    <script src="{% static 'lib/gijgo2/js/datepicker.js' %}"></script>
+
+
+    <script src="{% static 'lib/clipboard/clipboard.min.js' %}"></script>
+
+
+    <!-- functions -->
+    <script src="{% static 'js/jquery.rut.js' %}"></script>
+    <!-- functions -->
+    <script src="{% static 'js/functions.js' %}"></script>
+    <!-- CSS estilos -->
+    <link rel="stylesheet" href="{% static 'css/copy.css'%}">
+
+
+
+    <!-- Block head -->
+    {% block head %}
+
+    {% endblock %}
+
+</head>
+{% block body %}
+
+{% endblock %}
+
+<script>
+    $('[data-toggle="tooltip"]').tooltip();
+</script>
+</html>

@@ -1,0 +1,513 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block content %}
+
+    <!-- Nav tabs -->
+
+    <nav class="nav nav-pills flex-column flex-sm-row my-3 " id="myTab" role="tablist">
+        <a href="#inicio" class="flex-sm-fill text-sm-center nav-link active" id="inicio-tab" data-toggle="tab"
+           data-target="#inicio"
+           role="tab" aria-controls="inicio" aria-selected="true">Inicio
+        </a>
+
+        <a href="#perfil" class="flex-sm-fill text-sm-center nav-link" id="perfil-tab" data-toggle="tab"
+           data-target="#perfil" role="tab"
+           aria-controls="perfil" aria-selected="false">Perfil
+        </a>
+        <a href="#plazos" class="flex-sm-fill text-sm-center nav-link" id="plazos-tab" data-toggle="tab"
+           data-target="#plazos" type="button"
+           role="tab" aria-controls="plazos" aria-selected="false">Plazos
+        </a>
+        <a href="#sala" class="flex-sm-fill text-sm-center nav-link" id="sala-tab" data-toggle="tab" data-target="#sala"
+           type="button"
+           role="tab" aria-controls="sala" aria-selected="false">Salas Zoom
+        </a>
+        <a href="#cumple" class="flex-sm-fill text-sm-center nav-link" id="cumple-tab" data-toggle="tab"
+           data-target="#cumple" type="button"
+           role="tab" aria-controls="sala" aria-selected="false">Cumpleaños
+        </a>
+    </nav>
+    <!-- Tab panes -->
+    <div class="tab-content my-2">
+        <div class="tab-pane active min-vh-100" id="inicio" role="tabpanel" aria-labelledby="inicio-tab">
+            <div class="card card-success ">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-xl-6 col-sm-12 col-12">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <h5 class=" text-primary">
+                                            <i class="fas fa-chevron-right"></i> Defensor Público / Ausentes
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="media d-flex">
+                                            <div class="align-self-center">
+                                                <i class="fas fa-user-shield fa-4x float-left text-primary"></i>
+                                            </div>
+                                            <div class="media-body text-center ml-5 pl-3">
+                                                <h3 class="text-success m-3">
+                                                    <span class="text-secondary border-bottom text-bold">Claudio Soto Contreras</span>
+                                                </h3>
+                                                <div class="ml-3 pl-3 border-left border-secondary">
+                                                    <div class="text-left m-1 w-100">
+                                                        <i class="fas fa-barcode"></i>
+                                                        <span class="copiar text-secondary"
+                                                              data-clipboard-text="11525236"
+                                                              style="cursor: pointer;"
+                                                              title="Click para copiar">
+                                                                    11.525.236-5
+                                                                </span>
+                                                    </div>
+                                                    <div class="text-left text-secondary m-1 w-100">
+                                                        <i class="fas fa-building"></i>
+                                                        Providencia 596,oficina 25, Las Condes
+                                                    </div>
+                                                    <div class="text-left m-1 w-100">
+                                                        <div class="float-md-left">
+                                                            <i class="fas fa-mobile-alt"></i>
+                                                            <em class="mr-3 text-secondary">+ 56 9 9441
+                                                                4875</em>
+                                                        </div>
+                                                        <div class="float-md-left">
+                                                            <i class="far fa-envelope"></i>
+                                                            <em class="copiar text-secondary"
+                                                                style="cursor: pointer;"
+                                                                data-clipboard-text="claudio.soto@casc.cl"
+                                                                title="Click para copiar">claudio.soto@casc.cl</em>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="d-flex flex-wrap justify-content-between">
+                                            {#                                                    <a href="{% url 'plazo:plazo_add' %}" type="button"#}
+                                            {#                                                       class="btn btn-outline-primary btn-xs">#}
+                                            {#                                                        <span class="fa fa-edit"></span> Obtener Nro.#}
+                                            {#                                                    </a>#}
+                                            {#                                                    <a href="{% url 'plazo:plazo_mylist' %}" type="button"#}
+                                            {#                                                       class="btn btn-outline-success btn-xs">#}
+                                            {#                                                        <span class="fas fa-list-ol"></span> Libro Oficio#}
+                                            {#                                                    </a>#}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-sm-12 col-12">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <h5 class=" text-primary">
+                                            <i class="fas fa-chevron-right"></i> Cuenta Corriente del Tribunal
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+
+                                        <div class="media d-flex">
+                                            <div class="align-self-center">
+                                                <i class="fas fa-university fa-4x float-left text-primary"></i>
+                                            </div>
+                                            <div class="media-body text-center ml-5 pl-3">
+                                                <h3 class="text-secondary border-bottom m-2 text-bold">CTA.
+                                                    CTE.:
+                                                    <span class="text-secondary  copiar"
+                                                          data-clipboard-text="6368107"
+                                                          style="cursor: pointer;">6 3 6 8 1 0 7
+                                                            </span>
+                                                </h3>
+                                                <div class="ml-3 pl-3 border-left border-secondary">
+                                                    <div class="text-left mt-4 w-100">
+                                                        <h5 class="text-secondary">
+                                                            <i class="far fa-building"></i> BANCO ESTADO
+                                                        </h5>
+                                                    </div>
+                                                    <div class="text-left mt-4 w-100">
+                                                        <h5 class="copiar text-secondary"
+                                                            data-clipboard-text="61.978.20-5"
+                                                            style="cursor: pointer;"
+                                                            title="Click para copiar">
+                                                            <i class="fas fa-barcode"></i> RUT: 61.978.020-5
+                                                        </h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="d-flex flex-wrap justify-content-between">
+                                            {#                                                    <a href="{% url 'plazo:plazo_add' %}" type="button"#}
+                                            {#                                                       class="btn btn-outline-primary btn-xs">#}
+                                            {#                                                        <span class="fa fa-edit"></span> Obtener Nro.#}
+                                            {#                                                    </a>#}
+                                            {#                                                    <a href="{% url 'plazo:plazo_mylist' %}" type="button"#}
+                                            {#                                                       class="btn btn-outline-success btn-xs">#}
+                                            {#                                                        <span class="fas fa-list-ol"></span> Libro Oficio#}
+                                            {#                                                    </a>#}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-sm-12 col-12">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <h5 class=" text-primary">
+                                            <i class="fas fa-chevron-right"></i> Lecturas de fallos
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="media d-flex">
+                                            <div class="align-self-center">
+                                                <i class="fas fa-book-reader fa-4x float-left text-primary"></i>
+                                            </div>
+                                            <div class="media-body text-right">
+                                                <div class="float-right ml-1 mr-2">
+                                                    <span class="text-danger">Vencidos</span>
+                                                    <h3>{{ nro_lecturas.vencidos }}</h3>
+                                                </div>
+                                                <div class="float-right ml-1 mr-2">
+                                                    <span class="text-warning">No vencidos</span>
+                                                    <h3>{{ nro_lecturas.no_vencidos }}</h3>
+                                                </div>
+                                                <div class="float-right ml-1 mr-2">
+                                                    <span class="text-info">Pendientes</span>
+                                                    <h3>{{ nro_lecturas.pendientes }}</h3>
+                                                </div>
+                                                <div class="float-right ml-1 mr-2">
+                                                    <span class="text-success">Realizadas</span>
+                                                    <h3>{{ nro_lecturas.realizadas }}</h3>
+                                                </div>
+
+                                                <div class="clearfix"></div>
+                                                <span>Año: {{ anio }}</span>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="d-flex flex-wrap justify-content-between">
+                                            <a href="{% url 'sala:lectura_add_veredicto' %}" type="button"
+                                               class="btn btn-outline-primary btn-xs">
+                                                <span class="fa fa-edit"></span> veredicto
+                                            </a>
+                                            <a href="{% url 'plazo:plazo_mylist' %}" type="button"
+                                               class="btn btn-outline-success btn-xs">
+                                                <span class="fas fa-list-ol"></span> Lecturas
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-sm-12 col-12">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <h5 class=" text-primary">
+                                            <i class="fas fa-chevron-right"></i> Plazos
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="media d-flex">
+                                            <div class="align-self-center mr-3">
+                                                <i class="fas fa-calendar-check fa-4x float-left text-primary"></i>
+                                            </div>
+                                            <div class="media-body text-right">
+                                                <div class="float-right ml-1 mr-2">
+                                                    <span class="text-danger">Vencidos</span>
+                                                    <h3>{{ plazos_general.vencidos }}</h3>
+                                                </div>
+                                                <div class="float-right ml-1 mr-2">
+                                                    <span class="text-warning">No vencidos</span>
+                                                    <h3>{{ plazos_general.no_vencidos }}</h3>
+                                                </div>
+                                                <div class="float-right ml-1 mr-2">
+                                                    <span class="text-info">Pendientes</span>
+                                                    <h3>{{ plazos_general.pendientes }}</h3>
+                                                </div>
+                                                <div class="float-right ml-1 mr-2">
+                                                    <span class="text-success">Revisados</span>
+                                                    <h3>{{ plazos_general.revisados }}</h3>
+                                                </div>
+
+                                                <div class="clearfix"></div>
+                                                <span>Año: {{ anio }}</span>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="d-flex flex-wrap justify-content-between">
+                                            <a href="{% url 'plazo:plazo_add' %}" type="button"
+                                               class="btn btn-outline-primary btn-xs">
+                                                <span class="fa fa-edit"></span> Ingresar
+                                            </a>
+                                            <a href="{% url 'plazo:plazo_list' %}" type="button"
+                                               class="btn btn-outline-success btn-xs">
+                                                <span class="fas fa-list-ol"></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Plazos
+                                            </a>
+                                            <a href="{% url 'plazo:plazo_mylist' %}" type="button"
+                                               class="btn btn-outline-success btn-xs">
+                                                <span class="fas fa-list-ol"></span> Mis Plazos
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-sm-6 col-12">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <h5 class=" text-primary">
+                                            <i class="fas fa-chevron-right"></i> Instituciones
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="media d-flex">
+                                            <div class="align-self-center">
+                                                <i class="fas fa-building fa-4x float-left text-primary"></i>
+                                            </div>
+                                            <div class="media-body text-right">
+                                                <span>Instituciones registradas</span>
+                                                <h3>{{ instituciones }}</h3>
+                                                <span>&nbsp;</span>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="d-flex flex-wrap justify-content-center">
+                                            <a href="{% url 'redes:inst_list' %}" type="button"
+                                               class="btn btn-outline-success btn-xs btn-block">
+                                                <span class="fas fa-search-location"></span> Buscar
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-sm-6 col-12">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="card-header">
+                                        <h5 class=" text-primary">
+                                            <i class="fas fa-chevron-right"></i> Oficios
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="media d-flex">
+                                            <div class="align-self-center">
+                                                <i class="fas fa-briefcase fa-4x float-left text-primary"></i>
+                                            </div>
+                                            <div class="media-body text-right">
+                                                <span>Numeros Emitidos</span>
+                                                <h3>{{ oficios }}</h3>
+                                                <span>Año: {{ anio }}</span>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="d-flex flex-wrap justify-content-between">
+                                            <a href="{% url 'oficio:add' %}" type="button"
+                                               class="btn btn-outline-primary btn-xs">
+                                                <span class="fa fa-edit"></span> Obtener Nro.
+                                            </a>
+                                            <a href="{% url 'oficio:list' %}" type="button"
+                                               class="btn btn-outline-success btn-xs">
+                                                <span class="fas fa-list-ol"></span> Libro Oficio
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="tab-pane" id="perfil" role="tabpanel" aria-labelledby="perfil-tab">Perfil</div>
+        <div class="tab-pane" id="plazos" role="tabpanel" aria-labelledby="plazos-tab">
+            <div class="d-flex flex-column p-1">
+                <h5 class="text-center text-bold text-success my-3">
+                    <i class="fas fa-hourglass-half mx-2"></i> Plazos pendientes
+                </h5>
+
+                <div class="d-flex flex-sm-row flex-column m-3">
+
+                    <ul class="list-group list-group-flush rounded-pill" style="min-width: 33%">
+                        <li class="list-group-item d-flex justify-content-between align-items-center list-group-item-warning">
+                            <strong class="text-dark">Total Mis Plazos</strong>
+                            <span class="badge badge-dark badge-pill">{{ plazos.total }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-success">Revisados</span>
+                            <span class="badge badge-success badge-pill">{{ plazos.revisados }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-info">Pendientes</span>
+                            <span class="badge badge-info badge-pill">{{ plazos.pendientes }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-danger" style="padding-left: 25px;">Vencidos</span>
+                            <span class="badge badge-danger badge-pill">{{ plazos.vencidos }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span class="text-warning"
+                                                      style="padding-left: 25px;">No vencidos</span>
+                            <span class="badge badge-warning badge-pill">{{ plazos.no_vencidos }}</span>
+                        </li>
+                    </ul>
+
+                    <div class="" style="min-width: 33%"></div>
+
+                    <div class="" style="min-width: 33%">
+                        <h5 class="text-primary text-center text-bold m-2">Pendientes</h5>
+                        <canvas id="donutChartPlazos"
+                                style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%; display: block; width: 376px;"
+                                width="376" height="250" class="chartjs-render-monitor">
+                        </canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane " id="sala" role="tabpanel" aria-labelledby="sala-tab">
+            <div class="d-flex flex-sm-row flex-column mt-3 p-1">
+                <div class="d-flex flex-column flex-wrap p-2">
+                    <div class="w-100">
+                        <h5 class="text-center text-primary my-3">
+                            <i class="fas fa-book-reader mx-2"></i> Lecturas Fallo
+                        </h5>
+                    </div>
+
+                    <div class="card m-1" style="min-width: 33%; background-color: #DAF7A6">
+                        <div class="card-body shadow rounded d-flex flex-column align-items-center justify-content-center">
+                            <h4 class="mb-2 text-bold text-info">22/05/2023</h4>
+                            <p class="mb-2 text-bold">
+                                990 173 7032
+                                <i class="far fa-copy copiar fa-xs ml-1 text-primary"
+                                   data-clipboard-text="990 173 7032"
+                                   title="Click para copiar"></i>
+                            </p>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="d-flex flex-wrap justify-content-center align-items-center p-2">
+                    <div class="w-100">
+                        <h5 class="text-center text-primary my-3">
+                            <i class="fas fa-video mx-2"></i> ID Salas Zoom
+                        </h5>
+                    </div>
+                    <div id="target-zoom" class="d-flex flex-wrap justify-content-center align-items-center g-1">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-pane" id="cumple" role="tabpanel" aria-labelledby="cumple-tab">
+            {% include 'cumpleaños.html' %}
+
+        </div>
+    </div>
+
+    <div class="accordion" id="accordionExample">
+
+        <div class="card">
+            <div class="card-header bg-gradient-secondary" id="headingTwo">
+                <h2 class="mb-0">
+                    <button class="btn btn-link btn-block text-left text-warning collapsed" type="button"
+                            data-toggle="collapse"
+                            data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        <b><i class="fas fa-book-reader"></i> Lecturas de Fallo</b>
+                    </button>
+                </h2>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo"
+                 data-parent="#accordionExample">
+                <div class="col-md-12">
+                    <div class="card card-success">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="d-flex justify-content-around bd-highlight mb-3 w-100">
+                                    <a href="#" id="previo" class="text-decoration-none">
+                                        <span class="p-2 bd-highlight fas fa-arrow-circle-left fa-lg"></span>
+                                    </a>
+                                    <a href="#" id="sgte">
+                                        <span class="p-2 bd-highlight fas fa-arrow-circle-right fa-lg"></span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div id="divLecturaFallo"
+                                     class=" d-flex flex-wrap w-100 justify-content-around bd-highlight"
+                                     style="min-height: 400px;">
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="d-flex justify-content-center">
+                                <a href="{% url 'sala:lectura_add_veredicto' %}" type="button"
+                                   class="btn btn-outline-primary m-2">
+                                    <span class="fa fa-edit"></span> Ingresar Veredicto
+                                </a>
+                                <a href="{% url 'sala:lectura_list' %}" type="button"
+                                   class="btn btn-outline-success m-2">
+                                    <span class="fa fa-book-open"></span> Libro de lecturas
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <!--Block javascript -->
+    {#    {% block javascript %}#}
+    <script src="{% static 'lib/adminlte-3.1.0/plugins/chart.js/Chart.min.js' %}"></script>
+    <script>
+      $(function () {
+
+        var donutChartCanvas = $('#donutChartPlazos').get(0).getContext('2d')
+        var donutData = {
+          labels: ['Vencidos', 'No vencidos',],
+          datasets: [
+            {
+              data: [{{ plazos.vencidos }}, {{ plazos.no_vencidos }}],
+              backgroundColor: ['#f56954', '#f39c12'],
+            }
+          ]
+        }
+        var donutOptions = {
+          maintainAspectRatio: false,
+          responsive: true,
+        }
+        //Create pie or douhnut chart
+        // You can switch between pie and douhnut using the method below.
+        new Chart(donutChartCanvas, {
+          type: 'doughnut',
+          data: donutData,
+          options: donutOptions
+        })
+      })
+
+      const lectura =
+      {{ lecturas|safe }}
+      const zoom =
+      {{ zoom_ids|safe }}
+      const cumple = {{ cumple|safe }}
+
+
+    </script>
+
+    <script src="{% static 'march/js/dashboard.js' %}"></script>
+
+    {#    {% endblock %}#}
+{% endblock %}

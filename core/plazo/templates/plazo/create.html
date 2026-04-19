@@ -1,0 +1,122 @@
+{% extends 'form.html' %}
+
+{% block form_fields %}
+
+    <div class="row">
+        <div class="col-sm-10 offset-sm-1 col-xs-12">
+            <label>{{ form.rit.label }}:</label>
+        </div>
+        <div class="col-xl-1 col-lg-1 col-lg-2 col-md-2 col-sm-2 col-3 offset-sm-1">
+            <div class="form-group">
+                {{ form.rit.0 }}
+            </div>
+        </div>
+        <div class="col-xl-1 col-lg-2 col-md-2 col-sm-2 col-3">
+            <div class="form-group">
+                {{ form.rit.1 }}
+            </div>
+        </div>
+        <div class="col-lg-2 col-md-2 col-sm-3 col-3">
+            <div class="form-group">
+                {{ form.rit.2 }}
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-5 col-sm-7 col-xs-12 offset-sm-1">
+            <div class="form-group">
+                <label>{{ form.tipo.label }}:</label>
+                {{ form.tipo }}
+            </div>
+        </div>
+        <div class=" col-md-5 col-sm-7 col-xs-12 offset-sm-1 offset-md-0" id="div_otro">
+            <div class="form-group">
+                <label>{{ form.otro.label }}:</label>
+                {{ form.otro }}
+            </div>
+        </div>
+    </div>
+    {% comment %}    <div class="row">
+            <div class="col-sm-5 col-xs-12 offset-sm-1">
+                <div class="form-group">
+                    <div class="input-group date" id="dtp_ingreso" data-target-input="nearest">
+                        <label>{{ form.fecha_ingreso.label }}:</label>
+                        {{ form.fecha_ingreso }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-5 col-xs-12">
+                <div class="form-group">
+                    <div class="input-group date" id="dtp_revision" data-target-input="nearest">
+                        <label>{{ form.fecha_revision.label }}:</label>
+                        {{ form.fecha_revision }}
+                    </div>
+                </div>
+            </div>
+        </div>{% endcomment %}
+    <div class="row">
+        <div class=" col-md-5 col-sm-7 col-xs-12 offset-sm-1">
+            <div class="form-group">
+                <label>{{ form.rango_fechas.label }}:</label>
+                {{ form.rango_fechas }}
+
+            </div>
+        </div>
+        <div class=" col-md-5 col-sm-7 col-xs-12 offset-sm-1">
+            <div class="calendar-box"></div>
+        </div>
+    </div>
+    <script type="application/javascript">
+        let hoy = moment()
+        let feriados = {{ feriados|safe }}
+
+            $(document).ready(function () {
+                $("#div_otro").hide();
+                $("select[name='tipo']").on('change', function () {
+                    if ($(this).val() === "5") {
+                        $("#id_otro_plazo").val('');
+                        $("#div_otro").show("slow");
+                        $("#id_otro_plazo").focus();
+
+                    } else {
+                        $("#div_otro").hide("slow");
+                        $("#id_otro_plazo").val('otro');
+                    }
+                });
+
+                $("input[name='rango_fechas']").daterangepicker({
+                    isInvalidDate: function (date) {
+                        let fecha = date.format('YYYY-MM-DD')
+                        if (date.day() == 0 || date.day() == 6) {
+                            return true;
+                        } else {
+                            let b = 0
+                            $.each(feriados, function (index, value) {
+
+                                if (fecha === value) {
+                                    b = 1
+                                    return false;
+                                }
+                            })
+                            if (b == 1) return true;
+                        }
+                        return false;
+                    },
+                    "autoApply": true,
+                    "drops": "auto",
+                    "inline": true,
+                    "sideBySide": true,
+                    "applyButtonClasses": "btn-success",
+                    locale: {
+                        format: 'DD/MM/YYYY'
+                    },
+                    "startDate": moment(),
+                    "endDate": moment().add(1, 'days'),
+                    "opens": "center"
+                });
+
+            });
+    </script>
+
+{% endblock %}
+

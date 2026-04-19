@@ -1,0 +1,151 @@
+{% extends 'form.html' %}
+{% load static %}
+
+
+{% block content %}
+    <form method="post" action="" enctype="multipart/form-data">
+        <div class="card card-default">
+            <div class="card-header">
+                <h3 class="card-title {{ color_title }}">
+                    <i class="{{ icon }}"></i>&nbsp;&nbsp;{{ title }}
+                </h3>
+            </div>
+            <div class="card-body">
+                {% csrf_token %}
+                {{ form.non_fiels_errors }}
+                <input type="hidden" name="action" value="{{ action }}">
+                {% if form.errors %}
+                    <div class="alert alert-danger alert-dismissible">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">X</button>
+                        <h5><i class="icon fas fa-ban"></i> Ha ocurrido un error al querer guardar un registro </h5>
+                        <ul>
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+                <div class="row">
+                    <div class="col-sm-2 col-xs-12 text-center">
+                        <img src="/media/{{ form.image.value }}" class="img-thumbnail">
+                    </div>
+                    <div class="col-sm-9 col-xs-12 m-3">
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group border-bottom pb-2">
+                                    {{ form.image }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>Nombre</label>
+                                <h4 class="display-5 border-bottom text-lightblue">{{ request.user.get_full_name }}</h4>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>RUN</label>
+                                <h4 class="display-5 border-bottom text-lightblue">{{ request.user.get_username }}</h4>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6 col-xs-12">
+                                <label>Unidad</label>
+                                <h4 class="display-5 border-bottom text-lightblue">{{ request.user.get_unidad_display }}</h4>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <label>Cargo</label>
+                                <h4 class="display-5 border-bottom text-lightblue">{{ request.user.get_cargo_display }}</h4>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label>{{ form.email.label }}</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i
+                                                class="fas fa-mail-bulk"></i></span>
+                                    </div>
+                                    {{ form.email }}
+                                </div>
+                                <small class="form-text text-muted">{{ form.email.help_text }}</small>
+                            </div>
+                            <div class="col-sm-4">
+                                <label>{{ form.fecha_cumple.label }}</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-gifts"></i></span>
+                                    </div>
+                                    {{ form.fecha_cumple }}
+                                </div>
+                                <small class="form-text text-muted">{{ form.fecha_cumple.help_text }}</small>
+                            </div>
+                            <div class="col-sm-4">
+                                <label>{{ form.anexo.label }}</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-phone-alt mr-1"></i> <strong> 2 7582 </strong></span>
+                                    </div>
+                                    {{ form.anexo }}
+                                </div>
+                                <small class="form-text text-muted">{{ form.anexo.help_text }}</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="card-footer">
+                {% block form_button %}
+                    <div class="offset-2 d-flex justify-content-center">
+                        <button type="submit" class="btn btn-primary btn-flat btnTest m-1">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                        <a href="{{ list_url }}" class="btn btn-danger btn-flat btnTest m-1">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
+    </form>
+    <script>
+      {% if form.errors %}
+        var errors = '';
+        {% for field in form %}
+          {% for error in field.errors %}
+            errors += '{{  error }}\n';
+          {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+          errors += '{{  error }}\n';
+        {% endfor %}
+
+        Swal.fire({
+          title: 'Error!',
+          text: errors,
+          icon: 'error',
+        })
+      {% endif %}
+
+      $('form').on('submit', function (e) {
+        e.preventDefault();
+        $("input[name='username'], select[name='cargo'], select[name='unidad']").prop({'disabled': false});
+        var parameters = new FormData(this);
+        title = 'Confirmación';
+        content = '¿Estás seguro de realizar la siguiente acción?'
+        submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+          location.href = '{{ list_url }}';
+        });
+      });
+
+    </script>
+{% endblock %}

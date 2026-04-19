@@ -1,0 +1,38 @@
+{% load static %}
+<div id="buscar" class="portfolio-area area-padding fix bg-light">
+
+    <div class="container" style="position: relative;">
+        <div id="preloader_buscar"
+             style="position: absolute; z-index:1; width: 100%; height: 100%;  background-color: #E0E0E0;">
+            <img src="{% static 'img/cargando_buscar.gif' %}" style="position: absolute; margin: 0; top: 30%;
+  left: 40%;">
+        </div>
+        <div class="row">
+            <nav>
+                <div class="nav nav-tabs nav-justified" id="nav-tab" role="tablist">
+                    <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-inst"
+                            type="button" role="tab" aria-controls="nav-home" aria-selected="true">
+                        <span class="bx bx-search-alt-2"></span> Instituciones
+                    </button>
+                    <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-tribunales"
+                            type="button" role="tab" aria-controls="nav-profile" aria-selected="false">
+                        <span class='bx bx-map-pin'></span> Tribunales de Familia
+                    </button>
+
+                </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="nav-inst" role="tabpanel" aria-labelledby="nav-inst-tab"
+                     tabindex="0">
+                    {% include 'homepage/buscar/buscar-institucion.html' %}
+                </div>
+                <div class="tab-pane fade" id="nav-tribunales" role="tabpanel" aria-labelledby="nav-tribunales-tab"
+                     tabindex="0">
+                    {% include 'homepage/buscar/buscar-tribunal.html' %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

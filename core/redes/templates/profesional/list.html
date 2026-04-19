@@ -1,0 +1,186 @@
+{% extends 'list.html' %}
+
+{% load static %}
+
+{% block head_list %}
+    <!-- select -->
+    <link rel="stylesheet" href="{% static 'lib/select2-4.0.13/css/select2.min.css' %}">
+    <link rel="stylesheet" href="{% static 'lib/select2-4.0.13/css/select2-bootstrap4.min.css' %}">
+    <script src="{% static 'lib/select2-4.0.13/js/select2.min.js' %}"></script>
+    <script src="{% static 'lib/select2-4.0.13/js/i18n/es.js' %}"></script>
+
+{% endblock %}
+
+{% block columns %}
+    <tr class="text-center">
+        <th scope="col"><i class="fas fa-barcode"></i> RUN</th>
+        <th scope="col"><i class="fas fa-user-graduate"></i> Profesional</th>
+        <th scope="col"><i class="fas fa-street-view"></i> Cargo</th>
+        <th scope="col" style="width: 20%"><i class="fas fa-landmark"></i> Institución</th>
+        <th scope="col"><i class="fas fa-envelope"></i> E-mail</th>
+        <th scope="col"><i class="fas fa-mobile-phone"></i> Fono {{ request.user.group }}</th>
+        <th scope="col"><i class="fas fa-tasks"></i> Opciones</th>
+    </tr>
+
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block buttons_list %}
+    <a href="#" class="btn btn-primary btn-flat rounded-pill" data-toggle="modal" data-target="#add_profesional">
+        <i class="fas fa-plus"></i> Agregar Profesional
+    </a>
+    <a href="{{ list_url }}" class="btn btn-success btn-flat btnTest rounded-pill ml-2">
+        <i class="fas fa-sync-alt"></i> Actualizar
+    </a>
+{% endblock %}
+
+{% block javascript %}
+    <!-- Modal -->
+    <div class="modal fade" id="add_profesional" data-backdrop="static" data-keyboard="false" tabindex="-1"
+         aria-labelledby="add_profesionalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form method="post" action="." id="form_profesional" enctype="multipart/form-data">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" id="action" value="{{ action }}">
+                        <h5 class="modal-title text-bold" id="add_profesionalLabel"><i
+                                class="fas fa-user-graduate"></i> <span>Agregar Profesional</span></h5>
+                        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="preloader_buscar"
+                             style="position: absolute; z-index:1; width: 95%; height: 100%;  background-color: #E0E0E0;opacity:0.8; display: none;">
+                            <img src="/static/img/cargando_buscar.gif"
+                                 style="position: absolute; margin: 0; top: 25%;left: 25%;">
+                        </div>
+                        <div class="row d-flex flex-wrap">
+                            <small class="form-text text-muted w-100 text-right">(*) obligatorio</small>
+                        </div>
+                        <div class="d-flex flex-column m-3">
+
+                            <div class="input-group input-group-sm my-3 rounded">
+                                <div class="input-group-prepend">
+                                    <label class="input-group-text bg-primary" style="width: 96px;">
+                                        <span class="fas fa-barcode"></span>&nbsp;
+                                        <span class="font-weight-normal">{{ form.run_pro.label }}</span>
+
+                                    </label>
+                                    <label class="input-group-text text-secondary bg-light">(*)</label>
+                                </div>
+                                {{ form.run_pro }}
+                                <small class="form-text text-muted w-100">{{ form.run_pro.help_text }}</small>
+                            </div>
+
+                            <div class="input-group input-group-sm my-3 rounded">
+                                <div class="input-group-prepend">
+                                    <label class="input-group-text bg-primary" style="width: 96px;">
+                                        <span class="fas fa-user-graduate"></span>&nbsp;
+                                        <span class="font-weight-normal">{{ form.nombres.label }}</span>
+                                    </label>
+                                    <label class="input-group-text text-secondary bg-light">(*)</label>
+                                </div>
+                                {{ form.nombres }}
+                                <small class="form-text text-muted w-100">{{ form.nombres.help_text }}</small>
+                            </div>
+
+                            <div class="input-group input-group-sm my-3 rounded">
+                                <div class="input-group-prepend">
+                                    <label class="input-group-text bg-primary" style="width: 96px;">
+                                        <span class="fas fa-user-graduate"></span>&nbsp;
+                                        <span class="font-weight-normal">{{ form.apellidos.label }}</span>
+                                    </label>
+                                    <label class="input-group-text text-secondary bg-light">(*)</label>
+                                </div>
+                                {{ form.apellidos }}
+                                <small class="form-text text-muted w-100">{{ form.apellidos.help_text }}</small>
+                            </div>
+
+                            <div class="input-group input-group-sm my-3 rounded">
+                                <div class="input-group-prepend">
+                                    <label class="input-group-text bg-primary">
+                                        <span class="fas fa-landmark"></span>&nbsp;
+                                        <span class="font-weight-normal">{{ form.institucionId.label }}</span>
+                                    </label>
+                                    <label class="input-group-text text-secondary bg-light">(*)</label>
+                                </div>
+                                {{ form.institucionId }}
+                                <small class="form-text text-muted w-100">{{ form.institucionId.help_text }}</small>
+                            </div>
+
+                            <div class="input-group input-group-sm my-3 rounded">
+                                <div class="input-group-prepend">
+                                    <label class="input-group-text bg-primary" style="width: 96px;">
+                                        <span class="fas fa-tools"></span>&nbsp;
+                                        <span class="font-weight-normal">{{ form.cargo.label }}</span>
+                                    </label>
+                                    <label class="input-group-text text-secondary bg-light">(*)</label>
+                                </div>
+                                {{ form.cargo }}
+                                <small class="form-text text-muted w-100">{{ form.cargo.help_text }}</small>
+                            </div>
+
+                            <div class="input-group input-group-sm my-3 rounded">
+                                <div class="input-group-prepend">
+                                    <label class="input-group-text bg-primary" style="width: 96px;">
+                                        <span class="fas fa-envelope-open-text"></span>&nbsp;
+                                        <span class="font-weight-normal">{{ form.email.label }}</span>
+                                    </label>
+                                    <label class="input-group-text text-secondary bg-light">(*)</label>
+                                </div>
+                                {{ form.email }}
+                                <small class="form-text text-muted w-100">{{ form.email.help_text }}</small>
+                            </div>
+
+                            <div class="input-group input-group-sm my-3 rounded">
+                                <div class="input-group-prepend">
+                                    <label class="input-group-text bg-primary" style="width: 96px;">
+                                        <span class="fas fa-mobile-alt"></span>&nbsp;
+                                        <span class="font-weight-normal">{{ form.fono.label }}</span>
+                                    </label>
+                                    <label class="input-group-text text-secondary bg-">+56</label>
+                                </div>
+                                {{ form.fono }}
+                                <small class="form-text text-muted w-100">{{ form.fono.help_text }}</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        let grupo = "{{ grupo|safe }}"
+        let staff = "{{ request.user.is_staff|safe }}"
+    </script>
+    <script src="{% static 'profesional/js/list.js' %}"></script>
+
+
+    <script>
+
+        $('#form_profesional').on('submit', function (e) {
+            e.preventDefault();
+            let parameters = new FormData(this);
+            title = 'Confirmación';
+            content = '¿Estás seguro de realizar la siguiente acción?'
+            submit_with_ajax(url, title, content, parameters, function () {
+                location.href = '{{ list_url }}';
+            });
+        });
+    </script>
+
+{% endblock %}

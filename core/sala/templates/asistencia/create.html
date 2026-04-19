@@ -1,0 +1,87 @@
+{% extends 'form.html' %}
+{% load static %}
+
+{% block form_fields %}
+    <div class="row d-flex flex-wrap">
+        <small class="form-text text-muted w-100 text-right">(*) obligatorio</small>
+    </div>
+    <div class="d-flex flex-wrap">
+        <div class="col-xs-12 col-sm-4">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.run_certificado.label }} (*):</label>
+                {{ form.run_certificado }}
+                <small class="form-text text-muted">{{ form.run_certificado.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-8">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.nombres_certificado.label }} (*):</label>
+                {{ form.nombres_certificado }}
+                <small class="form-text text-muted">{{ form.nombres_certificado.help_text }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex flex-wrap">
+        <div class="col-xs-6 col-sm-3">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.rit_certificado.label }} (*):</label>
+                {{ form.rit_certificado }}
+                <small class="form-text text-muted">{{ form.rit_certificado.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-3">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.hora_retiro.label }} (*):</label>
+                {{ form.hora_retiro }}
+                <small class="form-text text-muted">{{ form.hora_retiro.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-3">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.presentado.label }} (*):</label>
+                {{ form.presentado }}
+                <small class="form-text text-muted">{{ form.presentado.help_text }}</small>
+            </div>
+        </div>
+        <div class="col-xs-6 col-sm-3" id="divOtro">
+            <div class="form-group">
+                <label class="col-form-label-sm w-100">{{ form.otro.label }} (*):</label>
+                {{ form.otro }}
+                <small class="form-text text-muted">{{ form.otro.help_text }}</small>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+{% block form_button %}
+    <button type="submit" class="btn btn-primary btn-flat btnTest">
+        <i class="fas fa-certificate"></i> Obtener certificado
+    </button>
+    <a href="{{ list_url }}" class="btn btn-danger btn-flat btnTest">
+        <i class="fas fa-times"></i> Cancelar
+    </a>
+
+{% endblock %}
+
+{% block javascript %}
+
+    <script>
+
+    $("#id_run_certificado")
+        .rut({formatOn: 'keyup', validateOn: 'change'})
+        .on('rutInvalido', function () {
+            Swal.fire({
+                title: 'Error!',
+                html: 'El RUN ingresado no es válido',
+                icon: 'error'
+            });
+            $(this).val("").focus()
+            return false;
+        })
+    </script>
+
+    <script src="{% static 'asistencia/js/create.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'form.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block form_fields %}
+
+    <!--<div class="row d-flex flex-wrap">-->
+
+        <div class="col-md-6 offset-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+                <label class="col-form-label w-100">{{ form.tipo.label }}:</label>
+                {{ form.tipo|append_attr:"class:form-control" }}
+            </div>
+
+        </div>
+
+        <div class="col-md-6 offset-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+                <label class="col-form-label w-100">{{ form.nombre.label }}:</label>
+                {{ form.nombre|append_attr:"class:form-control text-uppercase"|attr:"autocomplete:off" }}
+            </div>
+        </div>
+
+    <!--</div>-->
+
+
+{% endblock %}
+
+
+{% block javascript %}
+    <script src="{% static 'criterio/js/criterio.js' %}"></script>
+{% endblock %}

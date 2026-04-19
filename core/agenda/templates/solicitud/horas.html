@@ -1,0 +1,364 @@
+{% extends 'form.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block head_form %}
+    <link rel="stylesheet" href="{% static 'lib/datatables-1.11.2/datatables/css/dataTables.bootstrap4.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/css/responsive.bootstrap4.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bs-stepper/dist/css/bs-stepper.min.css">
+    <script src="{% static 'lib/datatables-1.11.2/datatables/js/jquery.dataTables.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/datatables/js/dataTables.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/js/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/js/responsive.bootstrap4.min.js' %}"></script>
+
+
+
+
+
+{% endblock %}
+
+
+{% block content %}
+    <div class="card card-default">
+        <div class="card-header">
+            <h3 class="card-title {{ color_title }}">
+                <i class="{{ icon }}"></i>&nbsp;&nbsp;{{ title }}
+            </h3>
+        </div>
+        <div class="card-body">
+            <form method="post" action="." enctype="multipart/form-data">
+                <div class="col-md-12 m-1">
+                    <div id="stepper1" class="bs-stepper">
+                        <div class="bs-stepper-header">
+                            <div class="step" data-target="#test-l-1">
+                                <button type="button" class="btn step-trigger">
+                                    <span class="bs-stepper-circle">1</span>
+                                    <span class="bs-stepper-label">RIT</span>
+                                </button>
+                            </div>
+                            <div class="line"></div>
+                            <div class="step" data-target="#test-l-2">
+                                <button type="button" class="btn step-trigger">
+                                    <span class="bs-stepper-circle">2</span>
+                                    <span class="bs-stepper-label">Tipo de Audiencia</span>
+                                </button>
+                            </div>
+                            <div class="line"></div>
+                            <div class="step" data-target="#test-l-3">
+                                <button type="button" class="btn step-trigger">
+                                    <span class="bs-stepper-circle">3</span>
+                                    <span class="bs-stepper-label">Otros </span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bs-stepper-content">
+                            <div id="test-l-1" class="content">
+                                <div class="d-flex flex-wrap justify-content-center align-content-center">
+                                    <div class="form-group">
+                                        <label class="col-form-label col-form-label-sm w-100">{{ form.rit_solicitud.label }}</label>
+                                        <div class="float-left">
+                                            <div class="float-left">{{ form.rit_solicitud.0 }}</div>
+                                            <div class="float-left ml-1">{{ form.rit_solicitud.1 }}</div>
+                                            <div class="float-left ml-1">{{ form.rit_solicitud.2 }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="d-flex flex-wrap justify-content-around align-content-center">
+                                    <button class="btn btn-primary" onclick="stepper1.next()">Siguiente <i
+                                            class="fas fa-caret-right"></i></button>
+                                </div>
+                            </div>
+                            <div id="test-l-2" class="content">
+                                <div class="d-flex flex-wrap justify-content-center align-content-center">
+                                    <div class="form-group" style="display: block;" id="divTipoAud">
+                                        <label class="col-form-label col-form-label-sm text-success w-100">{{ form.tipo_audiencia.label }}</label>
+                                        <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons"
+                                             id="divbuttonsTipoAud">
+                                            {% for tipo in form.tipo_audiencia %}
+                                                <label class="btn btn-outline-success btn-sm"
+                                                       for="{{ tipo.id_for_label }}">
+                                                    {{ tipo.tag }} {{ tipo.choice_label }}
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <hr>
+                                <div class="d-flex flex-wrap justify-content-around align-content-center">
+                                    <button type="button" class="btn btn-secondary" onclick="stepper1.previous()"><i
+                                            class="fas fa-caret-left"></i> Previo
+                                    </button>
+                                    <button type="button" class="btn btn-primary" onclick="stepper1.next()">Siguiente <i
+                                            class="fas fa-caret-right"></i></button>
+                                </div>
+
+
+                            </div>
+                            <div id="test-l-3" class="content">
+                                <div class="d-flex justify-content-start align-content-center flex-wrap">
+                                    <div class="form-group" style="display: block;" id="divNotDdo">
+                                        <label class="col-form-label col-form-label-sm text-warning w-100">{{ form.not_ddo.label }}</label>
+                                        <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">
+                                            {% for tipo in form.not_ddo %}
+                                                <label class="btn btn-outline-warning btn-sm"
+                                                       for="{{ tipo.id_for_label }}">
+                                                    {{ tipo.tag }} {{ tipo.choice_label }}
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="display: block;" id="divComplejidad">
+                                        <label class="col-form-label col-form-label-sm text-info w-100">{{ form.complejidad_juicio.label }}:</label>
+                                        <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">
+                                            {% for tipo in form.complejidad_juicio %}
+                                                <label class="btn btn-outline-info btn-sm"
+                                                       for="{{ tipo.id_for_label }}">
+                                                    {{ tipo.tag }} {{ tipo.choice_label }}
+                                                </label>
+
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="display: block;" id="divTipoAbogado">
+                                        <label class="col-form-label col-form-label-sm text-primary w-100">{{ form.tipo_abogado.label }}:</label>
+                                        <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">
+                                            {% for tipo in form.tipo_abogado %}
+                                                <label class="btn btn-outline-primary btn-sm"
+                                                       for="{{ tipo.id_for_label }}">
+                                                    {{ tipo.tag }} {{ tipo.choice_label }}
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="display: block;" id="divOrdenes">
+
+                                        <label class="col-form-label col-form-label-sm text-secondary w-100">{{ form.ordenes.label }}:</label>
+                                        <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">
+                                            {% for tipo in form.ordenes %}
+                                                <label class="btn btn-outline-secondary btn-sm"
+                                                       for="{{ tipo.id_for_label }}">
+                                                    {{ tipo.tag }} {{ tipo.choice_label }}
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="display: block;" id="divInformes">
+                                        <label class="col-form-label col-form-label-sm text-danger w-100">{{ form.informe.label }}:</label>
+                                        <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">
+                                            {% for tipo in form.informe %}
+                                                <label class="btn btn-outline-danger btn-sm"
+                                                       for="{{ tipo.id_for_label }}">
+                                                    {{ tipo.tag }} {{ tipo.choice_label }}
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                        <small class="form-text text-muted">{{ form.informe.help_text }}</small>
+                                    </div>
+
+                                </div>
+                                <div class="d-flex justify-content-start align-content-center flex-wrap">
+                                    <div class="col-md-6 col-sm-10" style="display: block;" id="divJuez">
+                                        <div class="form-group">
+                                            <label class="col-form-label col-form-label-sm w-100">{{ form.juez.label }}</label>
+                                            {{ form.juez }}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-10" style="display: block;" id="divCT">
+                                        <div class="form-group">
+                                            <label class="col-form-label col-form-label-sm w-100">{{ form.ct.label }}</label>
+                                            {{ form.ct }}
+                                        </div>
+                                    </div>
+                                </div>
+                                {#            <div class="form-group" style="display: block;" id="divComplejidad">#}
+                                {#                <label class="col-form-label col-form-label-sm text-info w-100">{{ form.complejidad_juicio.label }}:</label>#}
+                                {#                <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">#}
+                                {#                    {% for tipo in form.complejidad_juicio %}#}
+                                {#                        <label class="btn btn-outline-info btn-sm" for="{{ tipo.id_for_label }}">#}
+                                {#                            {{ tipo.tag }} {{ tipo.choice_label }}#}
+                                {#                        </label>#}
+                                {##}
+                                {#                    {% endfor %}#}
+                                {#                </div>#}
+                                {#            </div>#}
+                                {#        </div>#}
+                                {#        <div class="d-flex justify-content-start align-content-center flex-wrap">#}
+                                {#            <div class="form-group" style="display: block;" id="divTipoAbogado">#}
+                                {#                <label class="col-form-label col-form-label-sm text-primary w-100">{{ form.tipo_abogado.label }}:</label>#}
+                                {#                <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">#}
+                                {#                    {% for tipo in form.tipo_abogado %}#}
+                                {#                        <label class="btn btn-outline-primary btn-sm" for="{{ tipo.id_for_label }}">#}
+                                {#                            {{ tipo.tag }} {{ tipo.choice_label }}#}
+                                {#                        </label>#}
+                                {#                    {% endfor %}#}
+                                {#                </div>#}
+                                {#            </div>#}
+                                {#            <div class="form-group" style="display: block;" id="divOrdenes">#}
+                                {##}
+                                {#                <label class="col-form-label col-form-label-sm text-secondary w-100">{{ form.ordenes.label }}:</label>#}
+                                {#                <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">#}
+                                {#                    {% for tipo in form.ordenes %}#}
+                                {#                        <label class="btn btn-outline-secondary btn-sm" for="{{ tipo.id_for_label }}">#}
+                                {#                            {{ tipo.tag }} {{ tipo.choice_label }}#}
+                                {#                        </label>#}
+                                {#                    {% endfor %}#}
+                                {#                </div>#}
+                                {#            </div>#}
+                                {#            <div class="form-group" style="display: block;" id="divInformes">#}
+                                {#                <label class="col-form-label col-form-label-sm text-danger w-100">{{ form.informe.label }}:</label>#}
+                                {#                <div class="btn-group btn-group-toggle btn-group-sm" data-toggle="buttons">#}
+                                {#                    {% for tipo in form.informe %}#}
+                                {#                        <label class="btn btn-outline-danger btn-sm" for="{{ tipo.id_for_label }}">#}
+                                {#                            {{ tipo.tag }} {{ tipo.choice_label }}#}
+                                {#                        </label>#}
+                                {#                    {% endfor %}#}
+                                {#                </div>#}
+                                {#                <small class="form-text text-muted">{{ form.informe.help_text }}</small>#}
+                                {#            </div>#}
+                                {##}
+                                {#        </div>#}
+                                {#        <div class="d-flex justify-content-start align-content-center flex-wrap">#}
+                                {#            <div class="col-md-6 col-sm-10" style="display: block;" id="divJuez">#}
+                                {#                <div class="form-group">#}
+                                {#                    <label class="col-form-label col-form-label-sm w-100">{{ form.juez.label }}</label>#}
+                                {#                    {{ form.juez }}#}
+                                {#                </div>#}
+                                {#            </div>#}
+                                {#            <div class="col-md-6 col-sm-10" style="display: block;" id="divCT">#}
+                                {#                <div class="form-group">#}
+                                {#                    <label class="col-form-label col-form-label-sm w-100">{{ form.ct.label }}</label>#}
+                                {#                    {{ form.ct }}#}
+                                {#                </div>#}
+                                {#            </div>#}
+                                {#        </div>#}
+                                {#    </div>#}
+
+
+                                <hr>
+                                <div class="d-flex flex-wrap justify-content-around align-content-center">
+                                    <button type="button" class="btn btn-secondary" onclick="stepper1.previous()"><i
+                                            class="fas fa-caret-left"></i> Previo
+                                    </button>
+                                    <button type="submit" class="btn btn-success">Solicitar <i
+                                            class="far fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+
+
+
+    {#    <div style="display: none;" class=" col-xl-8 col-md-6 col-sm-6 col-xs-6">#}
+    {#        <div class="card border-success mb-3 ml-5">#}
+    {#            <div class="card-header ">Obtener fecha</div>#}
+    {#            <div class="card-body">#}
+    {##}
+    {#                <div class="table-responsive">#}
+    {#                    <table class="table table-striped table-hover table-sm" id="tbHoras" style="width: 100%">#}
+    {#                        <thead>#}
+    {#                        <tr class="bg-info">#}
+    {#                            <th>#</th>#}
+    {#                            <th>Sala</th>#}
+    {#                            <th>Fecha</th>#}
+    {#                            <th>Hora</th>#}
+    {#                            <th>Bloques</th>#}
+    {#                            <th>Escoger</th>#}
+    {#                        </tr>#}
+    {#                        </thead>#}
+    {#                        <tbody>#}
+    {#                        <tr>#}
+    {#                            <td>1</td>#}
+    {#                            <td>2</td>#}
+    {#                            <td>10/01/2022</td>#}
+    {#                            <td>08:30</td>#}
+    {#                            <td>2</td>#}
+    {#                            <td class="text-center">#}
+    {#                                <div class="icheck-info">#}
+    {#                                    <input type="radio" name="exampleRadios" id="r1" value="option1">#}
+    {#                                    <label for="r1"></label>#}
+    {#                                </div>#}
+    {#                            </td>#}
+    {#                        </tr>#}
+    {#                        <tr>#}
+    {#                            <td>2</td>#}
+    {#                            <td>3</td>#}
+    {#                            <td>12/01/2022</td>#}
+    {#                            <td>08:30</td>#}
+    {#                            <td>2</td>#}
+    {#                            <td class="text-center">#}
+    {#                                <div class="icheck-info">#}
+    {#                                    <input type="radio" id="r2" name="exampleRadios" value="option2">#}
+    {#                                    <label for="r2"></label>#}
+    {#                                </div>#}
+    {#                            </td>#}
+    {#                        </tr>#}
+    {#                        <tr>#}
+    {#                            <td>3</td>#}
+    {#                            <td>6</td>#}
+    {#                            <td>13/01/2022</td>#}
+    {#                            <td>08:30</td>#}
+    {#                            <td>2</td>#}
+    {#                            <td class="text-center">#}
+    {#                                <div class="icheck-info">#}
+    {#                                    <input type="radio" name="exampleRadios" id="r3" value="option3">#}
+    {#                                    <label for="r3"></label>#}
+    {#                                </div>#}
+    {#                            </td>#}
+    {#                        </tr>#}
+    {#                        </tbody>#}
+    {#                    </table>#}
+    {#                </div>#}
+    {#            </div>#}
+    {#        </div>#}
+    {#    </div>#}
+    {#    </div>#}
+
+{% endblock %}
+
+{% block form_button %}
+
+{% endblock %}
+
+{% block javascript %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bs-stepper/dist/js/bs-stepper.min.js"></script>
+    {#    <script src="{% static 'solicitud/js/solicitud.js' %}"></script>#}
+
+
+    <script>
+        var stepper1Node = document.querySelector('#stepper1')
+        var stepper1 = new Stepper(document.querySelector('#stepper1'), {
+            animation: true
+        })
+
+        stepper1Node.addEventListener('show.bs-stepper', function (event) {
+            console.warn('show.bs-stepper', event)
+        })
+        stepper1Node.addEventListener('shown.bs-stepper', function (event) {
+            console.warn('shown.bs-stepper', event)
+        })
+
+
+        window.addEventListener('beforeunload', function (e) {
+            e.preventDefault();
+            e.returnValue = '';
+        });
+
+
+    </script>
+
+
+
+
+
+{% endblock %}

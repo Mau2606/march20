@@ -1,0 +1,160 @@
+{% extends 'form.html' %}
+{% load static %}
+
+
+{% block content %}
+    <style>
+        .table-sm td, .table-sm th {
+            padding: 0.01rem 0.05em !important;
+        }
+
+    </style>
+    <form method="post" action="." enctype="multipart/form-data">
+        <div class="card card-default">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class='{{ icon }}'></i> {{ title }}
+                </h3>
+            </div>
+            <div class="card-body">
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <form>
+                            {% csrf_token %}
+                            {{ form.non_fiels_errors }}
+                            <input type="hidden" name="action" value="{{ action }}">
+
+                            <div class="form-group">
+                                <label class="col-form-label-sm">{{ form.sala.label }}</label>
+                                <div class="input-group">
+                                    {{ form.sala }}
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text" style="background-color: white;"><i class="fas fa-door-closed"></i></div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-form-label-sm">{{ form.fecha.label }}</label>
+                                    {{ form.fecha }}
+                            </div>
+
+                            <div class="col-auto my-1">
+                                <button type="submit" class="btn btn-primary">Enviar</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-sm-7 offset-1 mt-3">
+                        <div class="table-responsive-sm" style="height: 700px;overflow: scroll; font-size: 11px;">
+                            <table class="table table-sm table-condensed table-hover table-striped">
+                                <thead>
+                                <tr>
+                                    <th class="" style="width: 5%;">#</th>
+                                    <th class="" style="width: 15%;">Horas</th>
+                                    <th class="" style="width: 10%;">Estado</th>
+                                    <th class="" style="width: 10%;">Tipo Sala</th>
+                                    <th class="" style="width: 10%;">Tipo Audiencias</th>
+                                    <th class="" style="width: 15%;">Complejidad</th>
+                                    <th class="" style="width: 20%;">CAJ?</th>
+                                    <th class="" style="width: 15%;">Letras</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for bloque in block_nro.items %}
+                                    <tr>
+                                        <td class="">{{ bloque.1.0 }}</td>
+                                        <th class="">{{ bloque.1.1 }} - {{ bloque.1.2 }}</th>
+                                        <td><a href="#" type="button"
+                                               class="bloque"
+                                               data-target="#staticBackdrop"
+                                               data-toggle="modal"
+                                               data-bloke="{{ bloque.1.0 }}">
+                                            {% if estado == 1 %}
+                                                Abrir
+                                            {% else %}
+                                                Cerrada
+                                            {% endif %}
+                                        </a>
+                                        </td>
+                                        <td class="droppable"></td>
+                                        <td class="droppable"></td>
+                                        <td class="droppable"></td>
+                                        <td class="droppable"></td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </form>
+
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-backdrop="static" data-keyboard="false" tabindex="-1"
+         aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="staticBackdropLabel">Asignación de Bloques</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <table class="table table-bordered">
+                                    <tbody>
+                                        <tr><th style="width: 40%">Fecha:</th><td></td></tr>
+                                        <tr><th>Sala Aud.:</th><td></td></tr>
+                                        <tr><th>Hora inicio:</th><td></td></tr>
+                                        <tr><th>Bloques:</th><td></td></tr>
+                                        <tr><th>Tipo de Sala:</th><td></td></tr>
+                                        <tr><th>CAJ:</th><td></td></tr>
+                                        <tr><th>Tipo de Audiencia:</th><td></td></tr>
+                                        <tr><th>Letras:</th><td></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="bloque"></div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="application/javascript">
+        let feriados = {{ feriados|safe }}
+        var format_Date = "dd/mm/yyyy";
+        var today = moment().format('DD/MM/YYYY');
+        {#        {% if form.errors %}#}
+        {#            var errors = '';#}
+        {#            {% for field in form %}#}
+        {#                {% for error in field.errors %}#}
+        {#                    errors += '{{  error }}\n';#}
+        {#                {% endfor %}#}
+        {#            {% endfor %}#}
+        {#            {% for error in form.non_field_errors %}#}
+        {#                errors += '{{  error }}\n';#}
+        {#            {% endfor %}#}
+        {#        {% endif %}#}
+    </script>
+
+    <script src="{% static 'manager/js/apertura.js' %}"></script>
+
+
+{% endblock %}

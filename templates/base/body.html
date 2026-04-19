@@ -1,0 +1,82 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block body %}
+    <body class="hold-transition sidebar-mini layout-fixed">
+    <!-- Site wrapper -->
+    <div class="wrapper">
+        <!-- Preloader -->
+        <div class="preloader row justify-content-center align-items-center" style="height: 80vh; background-color: #ECF0F1;">
+            <div class="h-75 w-75 ">
+                 <img class="img-fluid rounded-circle mx-auto d-block" src="{% static 'img/cargando.gif' %}" alt="Cargando..."
+                     height="30%" width="30%">
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    {% include 'base/sidebar.html' %}
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+{#                        <h3 class="m-0 text-dark">  <small>{{ request.user.get_full_name }} </small></h3>#}
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="{% url 'march:dashboard' %}">Home</a></li>
+                            <li class="breadcrumb-item"><a href="{{ list_url }}">{{ entity }}</a></li>
+
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                {% block content %}
+
+                {% endblock %}
+            </div>
+        </section>
+    </div>
+
+    {% include 'base/footer.html' %}
+    </div>
+
+    {% block modal %}
+
+    {% endblock %}
+    <!--Block javascript -->
+    {% block javascript %}
+
+    {% endblock %}
+    <script>
+
+        {% if messages %}
+            let html = '<p>';
+            let $icon = 'error';
+            {% for message in messages %}
+                html += '{{ message }} <br>';
+                $icon = '{{ message.tags }}';
+                console.log($icon);
+            {% endfor %}
+            html += '</p>';
+            Swal.fire({
+                //title: $title,
+                html: html,
+                icon: $icon,
+                timer: 3000
+            });
+        {% endif %}
+
+    </script>
+    </body>
+{% endblock %}

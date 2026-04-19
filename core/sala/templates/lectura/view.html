@@ -1,0 +1,264 @@
+{% extends 'form.html' %}
+
+
+{% block content %}
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="card-title text-secondary text-bold"><span class="{{ icon }}"></span> {{ title }}: <span
+                    class="{{ fallo.estado_lectura.color }}">{{ fallo.rit_lectura }}</span></h5>
+        </div>
+        <div class="card-body">
+            <div class="col-12">
+                <div class="d-flex flex-wrap bg-light align-items-start justify-content-center">
+
+                    <div class="row w-100 d-flex justify-content-center ">
+                        <div class="p-1 m-1 border-bottom ">
+                            <small class="">Fecha Creación Registro: </small>
+                            <small class="text-bold">{{ fallo.fecha_created }}</small>
+                        </div>
+                        <div class="p-1 m-1 border-bottom">
+                            <small class="">Fecha Última Actualización: </small>
+                            <small class="{{ fallo.estado_lectura.color }} text-bold">{{ fallo.fecha_updated }}</small>
+                        </div>
+                    </div>
+                    <div class="row w-100 d-flex justify-content-between">
+                        <div class="p-1 m-1 ">
+                            <label class="form-label text-secondary border-bottom w-100">
+                                <span class="fa fa-barcode"></span> RIT</label>
+                            <h4 class="display-4">{{ fallo.rit_lectura }}</h4>
+                        </div>
+                        <div class="p-1 m-1">
+                            <label class="form-label text-secondary border-bottom w-100">
+                                <span class="fa fa-traffic-light"></span> Estado</label>
+                            <h4 class="display-4 text-bold {{ fallo.estado_lectura.color }}">{{ fallo.estado_lectura.estado }}</h4>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xs-12">
+                        <div class="row w-100 d-flex justify-content-between">
+                            <div class="p-1 m-1">
+                                <label class="form-label text-secondary border-bottom w-100"><span
+                                        class="fa fa-calendar-day"></span> Fecha Veredicto</label>
+                                <h4 class="display-5">{{ fallo.fecha_veredicto }}</h4>
+                            </div>
+                            <div class="p-1  m-1">
+                                <label class="form-label text-secondary border-bottom w-100">
+                                    <span class="fa fa-university"></span> Sala Veredicto &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                </label>
+                                <h4 class="display-5">{{ fallo.sala_veredicto }}</h4>
+                            </div>
+                        </div>
+                        <div class="row w-100 d-flex justify-content-between">
+                            <div class="p-1 m-1">
+                                <label class="form-label text-secondary border-bottom w-100"><span
+                                        class="fa fa-calendar-week"></span> Lectura Programada</label>
+                                <h4 class="display-5">{{ fallo.lectura_programada }}</h4>
+                            </div>
+                            <div class="p-1 m-1">
+                                <label class="form-label text-secondary border-bottom w-100"><span
+                                        class="fa fa-clock"></span> Hora Programada</label>
+                                <h4 class="display-5">{{ fallo.hora_programada }}</h4>
+                            </div>
+                            <div class="p-1 m-1">
+                                <label class="form-label text-secondary border-bottom w-100">
+                                    <span class="fa fa-university"></span> Sala Programada</label>
+                                <h4 class="display-5">{{ fallo.sala_programada }}</h4>
+                            </div>
+                        </div>
+                        <div class="row w-100 d-flex justify-content-between">
+                            <div class="p-1  m-1">
+                                <label class="form-label text-secondary border-bottom w-100">
+                                    <span class="fa fa-user-tie"></span> Juez/Jueza </label>
+                                <h4 class="display-5">{{ fallo.user_juez.full_name }}</h4>
+                            </div>
+                        </div>
+                        <div class="row w-100 d-flex justify-content-between">
+                            <div class="p-1 m-1">
+                                <label class="form-label text-secondary border-bottom w-100">
+                                    <span class="fa fa-user-edit"></span>Registrado por</label>
+                                <h4 class="display-5">{{ fallo.user_veredicto.short_name }}</h4>
+                            </div>
+                        </div>
+                        <div class="row w-100 d-flex justify-content-between">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-sm rounded-circle">
+                                    <thead>
+                                    <tr>
+                                        <th colspan="3" class="text-center bg-dark">Historial de Estado</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-center">Estado</th>
+                                        <th class="text-center">Usuario</th>
+                                        <th class="text-center">Fecha</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for estado in fallo.historia %}
+                                        <tr>
+                                            <td class="{{ estado.estado.color }} text-center">{{ estado.estado.estado }}</td>
+                                            <td class="text-center">{{ estado.user }}</td>
+                                            <td class="text-center">{{ estado.history_date }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-5 offset-md-1 col-xs-12 border-left border-secondary pl-5">
+                        {% if fallo.estado_lectura.estado != 'Leído' and fallo.estado_lectura.estado != 'Anulado' %}
+                            <div class="row w-100 bg-light mb-4 border-bottom shadow-sm rounded-left border-left justify-content-start">
+                                <h4 class="pt-3 pb-2 pl-3 text-secondary"><span class="fa fa-edit"></span> Registro de
+                                    Lectura Fallo
+                                </h4>
+                            </div>
+                            <form method="post" action=".">
+                                <input type="hidden" name="lectura_id" value="{{ fallo.id }}"/>
+                                <div class="row">
+                                    <div class="col-xs-12 col-12 text-center pb-3">
+                                        <div class="form-group">
+                                            {% for radio in form.estado %}
+                                                <div class="custom-control custom-control custom-control-inline custom-radio">
+                                                    {{ radio.tag }}
+                                                    <label class="custom-control-label"
+                                                           for="{{ radio.id_for_label }}">{{ radio.choice_label }}
+                                                    </label>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12">
+                                        <div class="form-group">
+                                            <label id="lblFecha"><span
+                                                    class="far fa-calendar-check"></span> {{ form.lectura_real.label }}:</label>
+                                            {{ form.lectura_real }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-12">
+                                        <div class="form-group">
+                                            <label id="lblSala"><span
+                                                    class="fa fa-university"></span> {{ form.sala_lectura_real.label }}:</label>
+                                            {{ form.sala_lectura_real }}
+                                        </div>
+                                    </div>
+                                    <input type="submit" value="Guardar" class="btn btn-outline-primary btn-block mt-3">
+                                </div>
+                            </form>
+                        {% else %}
+                            {% if fallo.estado_lectura.estado == 'Leído' %}
+
+                                <div class="row w-100 d-flex justify-content-between">
+                                    <div class="p-1 m-1">
+                                        <label class="form-label text-secondary border-bottom w-100"><span
+                                                class="fa fa-calendar-check"></span> Lectura efectuada el</label>
+                                        <h4 class="display-5">{{ fallo.lectura_real }}</h4>
+                                    </div>
+                                    <div class="p-1 m-1 pr-3">
+                                        <label class="form-label text-secondary border-bottom w-100"><span
+                                                class="fa fa-university"></span> en Sala &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        </label>
+                                        <h4 class="display-5">{{ fallo.sala_lectura }}</h4>
+                                    </div>
+                                </div>
+                                <div class="row w-100 d-flex justify-content-between">
+                                    <div class="p-1 m-1">
+                                        <label class="form-label text-secondary border-bottom w-100">
+                                            <span class="fas fa-book-reader"></span> Leído por</label>
+                                        <h4 class="display-5">{{ fallo.user_lectura.short_name }}</h4>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if fallo.estado_lectura.estado == 'Anulado' %}
+                                <div class="row w-100 d-flex justify-content-between">
+                                    <div class="p-1 m-1">
+                                        <label class="form-label text-secondary border-bottom w-100">
+                                            <span class="fas fa-user-times"></span> Anulado por</label>
+                                        <h4 class="display-5">{{ fallo.user_lectura.short_name }}</h4>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <div class="d-flex flex-wrap align-content-center justify-content-center">
+                <a href="{% url 'sala:lectura_list' %}" class="btn btn-outline-success">
+                    <span class="fa fa-book-open"></span> Libro de Lecturas
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        let feriados =
+        {{ feriados|safe }}
+        var format_Date = "dd/mm/yyyy";
+        var today = moment().format('DD/MM/YYYY');
+
+        $('input[name="lectura_real"]').datepicker({
+            //uiLibrary: 'bootstrap4',
+            //iconsLibrary: 'fontawesome',
+            locale: 'es-es', // español
+            format: format_Date,
+            calendarWeeks: false,
+            disableDaysOfWeek: [0, 6],
+            weekStartDay: 1,
+            showOtherMonths: false,
+            selectOtherMonths: true,
+            modal: true,
+            header: true, // muestra el encabezado
+            footer: false,
+            value: today, // establece la fecha de hoy
+            disableDates: feriados,
+            minDate: moment().subtract(15, 'd').format('DD/MM/YYYY'),
+            /*maxDate: function () {
+                return $('#lectura_programada').val();
+            }*/
+        });
+
+        const viewFallo = {
+            initialize: () => {
+                let $lblFecha = document.getElementById('lblFecha');
+                let $lblSala = document.getElementById('lblSala');
+                let $rdEstado = '{{ fallo.estado_lectura.estado|safe }}';
+                if ($rdEstado === 'No Leído' || $rdEstado === 'Prorrogado') {
+                    let salaProgramada = '{{ fallo.sala_programada|safe }}';
+                    let sala = salaProgramada.slice(-1);
+                    document.querySelector('#id_sala_lectura_real [value="' + sala + '"]').selected = true;
+                }
+
+
+                if (document.querySelector('input[name="estado"]')) {
+                    document.querySelectorAll('input[name="estado"]').forEach((elem) => {
+                        elem.addEventListener("change", function (event) {
+                            let item = event.target.value;
+                            $lblFecha.innerHTML = `<span class="far fa-calendar-check"></span> ${(item == 3) ? 'Fecha Lectura' : 'Fecha Prórroga'}`;
+                            $lblSala.innerHTML = `<span class="fa fa-university"></span> ${(item == 3) ? 'Sala de Lectura' : 'Sala Prórroga'}`;
+
+                        });
+                    });
+                }
+
+            },
+
+        }
+
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('readystatechange', (event) => {
+                if (event.target.readyState === 'interactive') {
+                    viewFallo.initialize();
+                }
+            });
+        } else {
+            viewFallo.initialize();
+        }
+    </script>
+
+
+{% endblock %}

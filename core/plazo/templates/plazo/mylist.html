@@ -1,0 +1,190 @@
+{% extends 'list.html' %}
+{% load static %}
+
+{% block filtro %}
+    <div class="float-left pt-1 pr-1 text-bold">
+        {{ formEstado.filtroEstado.label }}:
+    </div>
+    <div class="float-left">
+        {{ formEstado.filtroEstado }}
+    </div>
+{% endblock %}
+
+{% block columns %}
+    <tr>
+        <th scope="col" style="width: 15%;">RIT</th>
+        <th scope="col" style="width: 15%;">Tipo de Plazo</th>
+        <th scope="col" style="width: 15%;">Fecha Ingreso</th>
+        <th scope="col" style="width: 15%;">Fecha Revisión</th>
+        <th scope="col" style="width: 15%;">Estado Revisión</th>
+        <th scope="col" style="width: 10%;">
+            <div id="divChkAll" style="display: none;">
+                <div class="icheck-info d-inline" data-toggle="tooltip" title="Marcar/Desmarcar Todos">
+
+                    <input type="checkbox" id="chk_all" name="chk_all">
+                    <label for="chk_all"></label>
+                </div>
+                <div class="icheck-success d-inline">
+                    <input type="checkbox" checked="" id="checkboxSuccess1">
+                </div>
+            </div>
+        </th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+{% block buttons_list %}
+    <div class="d-flex justify-content-center flex-wrap">
+        <div class="d-flex flex-grow-1 justify-content-center">
+            <button  type="button" class="btn btn-primary m-1" data-toggle="modal" data-target="#modalFormAddPlazos">
+                <i class="fas fa-plus"></i> Agregar Plazo
+            </button>
+            <a href="{{ list_url }}" class="btn btn-outline-success m-1">
+                <i class="fas fa-sync-alt"></i> Actualizar
+            </a>
+        </div>
+        <div class=" " id="btn-submit" style="display: none;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-info m-1">
+
+                <i class="fas fa-save"></i> Guardar Revisados
+            </button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript %}
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="modalFormAddPlazos" data-backdrop="static" data-keyboard="false" tabindex="-1"
+         aria-labelledby="modalFormAddPlazosLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-bold text-primary" id="modalFormAddPlazosLabel"><i
+                            class="fas fa-plus-circle"></i> Añadir Plazo</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form method="post" action="." id="form_plazo" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <div class="col-10 offset-1">
+                            <input type="hidden" name="action" value="add_plazo">
+                            <div class="d-flex flex-wrap flex-column">
+                                <div class="input-group my-3 rounded d-flex nowrap">
+                                    <div class="input-group-prepend">
+                                        <label class="input-group-text bg-primary" style="width: 7rem;">
+                                            <span class="fas fa-barcode"></span>&nbsp;
+                                            <span class="font-weight-normal">{{ formPlazo.rit.label }}</span>
+                                        </label>
+                                    </div>
+                                    {{ formPlazo.rit.0 }}
+                                    <span class="mx-auto"></span>
+                                    {{ formPlazo.rit.1 }}
+                                    <span class="mx-auto"></span>
+                                    {{ formPlazo.rit.2 }}
+                                </div>
+                                <div class="input-group my-3 rounded d-flex nowrap">
+                                    <div class="input-group-prepend">
+                                        <label class="input-group-text bg-primary" style="width:7rem;">
+                                            <span class="fas fa-user-graduate"></span>&nbsp;
+                                            <span class="font-weight-normal">{{ formPlazo.tipo.label }}</span>
+                                        </label>
+                                    </div>
+                                    {{ formPlazo.tipo }}
+                                    <small class="form-text text-muted w-100">{{ formPlazo.tipo.help_text }}</small>
+                                </div>
+                                <div class="input-group rounded d-flex nowrap" id="divOtro" style="display: none;">
+                                    <div class="input-group-prepend otro" style="display: none;">
+                                        <label class="input-group-text bg-primary" style="width: 7rem;">
+                                            <span class="fas fa-pencil-ruler"></span>&nbsp;
+                                            <span class="font-weight-normal">{{ formPlazo.otro.label }}</span>
+                                        </label>
+                                    </div>
+                                    {{ formPlazo.otro }}
+                                    <small class="form-text text-muted w-100 otro"
+                                           style="display: none;">{{ formPlazo.otro.help_text }}</small>
+                                </div>
+                                <div class="input-group my-3 rounded d-flex nowrap">
+                                    <div class="input-group-prepend">
+                                        <label class="input-group-text bg-primary" style="width: 7rem;">
+                                            <span class="fas fa-calendar-day"></span>&nbsp;
+                                            <span class="font-weight-normal">{{ formPlazo.fecha_revision.label }}</span>
+                                        </label>
+                                    </div>
+                                    {{ formPlazo.fecha_revision }}
+                                    <small class="form-text text-muted w-100">{{ formPlazo.fecha_revision.help_text }}</small>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal"><i
+                                class="fa fa-times"></i>
+                            Cerrar
+                        </button>
+                        <button type="submit" class="btn btn-outline-primary"><i class="fa fa-save"></i> Guardar
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'plazo/js/mylist.js' %}"></script>
+    <script type="application/javascript">
+        let url = '/plazo/add/'
+        let feriados = {{ feriados|safe }};
+        let format_Date = "dd/mm/yyyy";
+        let today = moment().format('DD/MM/YYYY');
+
+        new GijgoDatePicker(document.getElementById("fecha_revision"), {
+            uiLibrary: 'bootstrap4',
+            iconsLibrary: 'fontawesome',
+            locale: 'es-es', // español
+            format: format_Date,
+            calendarWeeks: false,
+            disableDaysOfWeek: [0, 6],
+            weekStartDay: 1,
+            showOtherMonths: false,
+            selectOtherMonths: true,
+            modal: true,
+            header: true, // muestra el encabezado
+            footer: false,
+            value: today, // establece la fecha de hoy
+            disableDates: feriados,
+            minDate: moment().add(1, 'd').format('DD/MM/YYYY'),
+            maxDate: moment().add(90, 'd').format('DD/MM/YYYY'),
+        });
+
+        $('#form_plazo').on('submit', function (e) {
+            e.preventDefault();
+            var parameters = new FormData(this);
+            title = 'Confirmación';
+            content = '¿Estás seguro de realizar la siguiente acción?'
+            submit_with_ajax(url, title, content, parameters, function () {
+                location.href = '{{ list_url }}';
+            });
+        });
+
+        $('#form_list_plazo').on('submit', function (e) {
+            e.preventDefault();
+            var parameters = new FormData(this);
+            title = 'Confirmación';
+            content = '¿Estás seguro de realizar la siguiente acción?'
+            submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                location.href = '{{ list_url }}';
+            });
+        });
+
+
+    </script>
+
+{% endblock %}

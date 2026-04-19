@@ -1,0 +1,41 @@
+{% load static %}
+
+<div id="tribunales" class="portfolio-area area-padding fix ">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="section-headline text-center">
+                    <h2><span class="bx bxs-bank bx-lg mb-4"></span><br>
+                        <span class="bi bi-search"></span> Tribunales de Familia</h2>
+                    <h4 class="text-secondary"><i>Busca el tribunal con competencia en familia según su comuna</i></h4>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="offset-md-3 col-md-6 col-xs-8 mt-5">
+                <form id="form-tribunal">
+                    <input type="hidden" id="hdn_comuna">
+                    <div class="form-group">
+                        {{ form_tribunal.comunas }}
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-8 offset-2 text-center mt-5 p-3 bg-light" id="div_competencia" style="min-height: 220px;">
+                <div id="div_tribunal" style="display: none !important;">
+                    <h3 id="nombre_tribunal">1 y 2 Juzgado de Familia de San Miguel</h3>
+                    <p>tiene compentencia sobre las comunas</p>
+
+                    <div id="div_comunas">
+                    </div>
+
+
+                </div>
+                <div id="div_load" style="min-height: 300px;">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

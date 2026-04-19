@@ -1,0 +1,146 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block head %}
+    <link rel="stylesheet" href="{% static 'lib/datatables-1.11.2/datatables/css/dataTables.bootstrap4.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/css/buttons.bootstrap4.min.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/css/responsive.bootstrap4.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/css/buttons.dataTables.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/css/buttons.bootstrap4.min.css' %}">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+    <script src="{% static 'lib/datatables-1.11.2/datatables/js/jquery.dataTables.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/datatables/js/dataTables.bootstrap4.min.js' %}"></script>
+
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/js/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Responsive-2.2.9/js/responsive.bootstrap4.min.js' %}"></script>
+
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/dataTables.buttons.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.bootstrap4.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/JSZip-2.5.0/jszip.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/pdfmake-0.1.36/pdfmake.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/pdfmake-0.1.36/vfs_fonts.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.html5.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.print.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.colVis.min.js' %}"></script>
+    <script src="{% static 'lib/datatables-1.11.2/plugins/Buttons-2.0.0/js/buttons.html5.min.js' %}"></script>
+
+
+    {% block head_list %}
+
+    {% endblock %}
+
+
+{% endblock %}
+
+{% block content %}
+    <form method="post" action="." id="formList" enctype="multipart/form-data">
+
+        <input type="hidden" name="action" value="{{ actionList }}">
+        <div class="card card-default">
+            <div class="card-header pb-1 pt-2">
+                <div class="d-flex justify-content-between">
+                    <h3 class="card-title text-bold {{ color_title }} ">
+                        <i class="{{ icon }}"></i>&nbsp;&nbsp;{{ title }}
+                    </h3>
+                    <div class="filtro">
+                        {% block filtro %}
+
+                        {% endblock %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+
+                {% block formtable %}
+
+                {% endblock %}
+
+
+                {% block table %}
+
+                    <table class="table" id="data">
+                        <thead>
+                        {% block columns %}
+
+                        {% endblock %}
+                        </thead>
+                        <tbody>
+                        {% block rows %}
+
+                        {% endblock %}
+                        </tbody>
+                    </table>
+                {% endblock %}
+
+            </div>
+            <div class="card-footer text-center">
+                {% block buttons_list %}
+                    <a href="{{ create_url }}" class="btn btn-primary btn-flat rounded-pill btnTest">
+                        <i class="fas fa-plus"></i> Nuevo registro
+                    </a>
+                    <a href="{{ list_url }}" class="btn btn-success btn-flat rounded-pill btnTest ml-2">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </a>
+                {% endblock %}
+            </div>
+        </div>
+    </form>
+
+
+
+
+{% endblock %}
+
+{% block modal %}
+    <!-- Modal -->
+    <div class="modal fade" id="modalForm" data-backdrop="static" data-keyboard="false" tabindex="-1"
+         aria-labelledby="modalFormLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content ">
+                <div class="modal-header bg-{{ modal_color }}">
+                    <h5 class="modal-title text-bold" id="modalFormLabel"><i
+                            class="fas fa-plus-circle"></i> <span>Ingreso Admisibilidad</span></h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form method="post" action="." id="modal_form" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <div class="d-flex flex-column m-1">
+                            <input type="hidden" id="action" name="action" value="{{ actionForm }}">
+                            {% block modalForm %}
+
+                            {% endblock %}
+                        </div>
+
+                    </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        {% block modalBtnForm %}
+                            <button type="button" class="btn btn-outline-secondary" data-dismiss="modal"><i
+                                    class="fa fa-times"></i>
+                                Cerrar
+                            </button>
+                            <button type="submit" class="btn btn-{{ modal_color }}"><i class="fa fa-save"></i> Guardar
+                            </button>
+                        {% endblock %}
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+
+{% block javascript %}
+
+{% endblock %}

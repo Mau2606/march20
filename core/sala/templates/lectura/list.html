@@ -1,0 +1,40 @@
+{% extends 'list.html' %}
+{% load static %}
+{% block head_list %}
+
+{% endblock %}
+
+{% block filtro %}
+    <div class="float-left pt-1 pr-1 text-bold">
+        {{ formfilter.filtroyear.label }}:
+    </div>
+    <div class="float-left">
+        {{ formfilter.filtroyear }}
+    </div>
+{% endblock %}
+
+{% block columns %}
+    <tr>
+        <th scope="col" style="width: 10%;"><i class="fa fa-barcode"></i> RIT</th>
+        <th scope="col" style="width: 10%;"><i class="fa fa-calendar-day"></i> F. Veredicto</th>
+        <th scope="col" style="width: 10%;"><i class="fa fa-user-tie"></i> Juez</th>
+        <th scope="col" style="width: 10%;"><i class="fa fa-calendar-week"></i> F. Lectura</th>
+        <th scope="col" style="width: 10%;"><i class="fa fa-university"></i> Sala</th>
+        <th scope="col" style="width: 10%;"><i class="fa fa-traffic-light"></i> Estado</th>
+        <th scope="col" style="width: 10%;"><i class="fa fa-calendar-plus"></i> F. Estado</th>
+        <th scope="col" style="width: 15%;">Detalle</th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block javascript %}
+    <script>
+        let user_staff = "{{ request.user.is_staff|safe }}"
+        console.log(user_staff)
+    </script>
+    <script src="{% static 'lectura/js/list.js' %}"></script>
+{% endblock %}

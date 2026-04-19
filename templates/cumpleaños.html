@@ -1,0 +1,88 @@
+{% load static %}
+<div class="row">
+    <div class="col-2">
+        <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <a href="#enero" class="flex-sm-fill text-sm-center nav-link" id="enero-tab" data-toggle="tab"
+               data-target="#enero"
+               role="tab" aria-controls="enero" aria-selected="false">Enero
+            </a>
+
+            <a href="#febrero" class="flex-sm-fill text-sm-center nav-link" id="febrero-tab" data-toggle="tab"
+               data-target="#febrero" role="tab"
+               aria-controls="febrero" aria-selected="false">Febrero
+            </a>
+            <a href="#marzo" class="flex-sm-fill text-sm-center nav-link" id="marzo-tab" data-toggle="tab"
+               data-target="#marzo" type="button"
+               role="tab" aria-controls="marzo" aria-selected="false">Marzo
+            </a>
+            <a href="#abril" class="flex-sm-fill text-sm-center nav-link" id="abril-tab" data-toggle="tab"
+               data-target="#abril"
+               type="button"
+               role="tab" aria-controls="abril" aria-selected="false">Abril
+            </a>
+            <a href="#mayo" class="flex-sm-fill text-sm-center nav-link" id="mayo-tab" data-toggle="tab"
+               data-target="#mayo" type="button"
+               role="tab" aria-controls="mayo" aria-selected="false">Mayo
+            </a>
+            <a href="#junio" class="flex-sm-fill text-sm-center nav-link" id="junio-tab" data-toggle="tab"
+               data-target="#junio" type="button"
+               role="tab" aria-controls="junio" aria-selected="false">Junio
+            </a>
+            <a href="#julio" class="flex-sm-fill text-sm-center nav-link" id="julio-tab" data-toggle="tab"
+               data-target="#julio" type="button"
+               role="tab" aria-controls="julio" aria-selected="false">Julio
+            </a>
+            <a href="#agosto" class="flex-sm-fill text-sm-center nav-link" id="agosto-tab" data-toggle="tab"
+               data-target="#agosto" type="button"
+               role="tab" aria-controls="agosto" aria-selected="false">Agosto
+            </a>
+            <a href="#septiembre" class="flex-sm-fill text-sm-center nav-link" id="septiembre-tab" data-toggle="tab"
+               data-target="#septiembre" type="button"
+               role="tab" aria-controls="septiembre" aria-selected="false">Septiembre
+            </a>
+            <a href="#octubre" class="flex-sm-fill text-sm-center nav-link" id="octubre-tab" data-toggle="tab"
+               data-target="#octubre" type="button"
+               role="tab" aria-controls="octubre" aria-selected="false">Octubre
+            </a>
+            <a href="#noviembre" class="flex-sm-fill text-sm-center nav-link" id="noviembre-tab" data-toggle="tab"
+               data-target="#noviembre" type="button"
+               role="tab" aria-controls="noviembre" aria-selected="false">Noviembre
+            </a>
+            <a href="#diciembre" class="flex-sm-fill text-sm-center nav-link" id="diciembre-tab" data-toggle="tab"
+               data-target="#diciembre" type="button"
+               role="tab" aria-controls="diciembre" aria-selected="false">Diciembre
+            </a>
+        </div>
+    </div>
+    <div class="col-10">
+        <div class="tab-content">
+            {% for key, value in cumple.items %}
+                <div class="tab-pane fade" id="{{ key }}" role="tabpanel" aria-labelledby="{{ key }}-tab">
+                    <div class="d-flex flex-wrap justify-content-start align-items-center" style="gap: .3rem;">
+                        {% if value|length > 0 %}
+                            {% for v in value %}
+                                <div class="d-flex justify-content-start align-items-center rounded border border-success {{ v.color.0 }} p-1"
+                                     style="min-width: 22rem; min-height: 6rem;">
+                                    <div class="d-flex justify-content-center align-items-center m-2 pr-2 border-right border-3 {{ v.color.1 }}"
+                                         style="width: 36px;">
+                                        <h2 class="mx-2 px-2"><strong>{{ v.dia }}</strong></h2>
+                                    </div>
+                                    <div class="d-flex flex-column m-2">
+                                        <h5>{{ v.nombre }}</h5>
+                                        <p>U. {{ v.unidad }}</p>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="d-flex justify-content-center align-items-center w-100 h-100">
+                                <div class="border border-danger rounded-top p-3 w-100 text-center bg-danger">
+                                    <h3 class="font-italic font-weight-bold">Sin cumpleaños registrados</h3>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

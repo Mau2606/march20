@@ -1,0 +1,110 @@
+{% extends 'login/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+    <div class="login-box">
+
+        <div class="card">
+            <div class="card-header text-center">
+
+                <h1 class="h1 text-primary">
+                    <a class="" href="{% url 'index' %}">
+                        <img src="{% static 'img/logo_march.png' %}" alt="AdminLTE Logo"
+                             class="brand-image img-circle "
+                             style=" width: 64px; height: 64px;">
+                        <b>MARCH</b> - LTE
+                    </a>
+                </h1>
+            </div>
+            <div class="card-body login-card-body">
+                <p class="login-box-msg text-secondary text-center"><strong>Inicio de Sesión</strong></p>
+
+                <form action="" method="post" autocomplete="off" id="formLogin">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}"/>
+                    <div class="input-group mb-3">
+                        {{ form.username }}
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-id-card"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group mb-3">
+                        {{ form.password | add_class:'form-control' | attr:'placeholder:Ingrese su password' }}
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group text-center">
+                    <label class=" pr-3">Iniciar en: </label>
+                    <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                        {% for tipo in form.inicio_en %}
+                                <label class="btn btn-outline-primary" for="{{ tipo.id_for_label }}">
+                                    {{ tipo.tag }} {{ tipo.choice_label }}
+                                </label>
+                        {% endfor %}
+                    </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success btn-block">
+                                <i class="fas fa-sign-in-alt"></i> <b>Iniciar Sesión</b></button>
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                </form>
+            </div>
+            <!-- /.login-card-body -->
+            <div class="card-footer">
+                <div class="row">
+                    <div class="text-center col-sm-6">
+                        <a class="btn btn-xs btn-outline-info btn-block" href="{% url 'index' %}"><i
+                                class="fas fa-home"></i> Volver</a>
+                    </div>
+                    <div class="text-center col-sm-6">
+                        <a class="btn btn-xs btn-outline-danger btn-block" href="{% url 'reset_password' %}"><i
+                                class="fas fa-key"></i> Olvidé mi contraseña </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script type="application/javascript">
+            let $form_submit = document.getElementsByTagName('form')[0]
+            let $btn_submit = document.getElementsByTagName('button')[0]
+            {% if form.errors %}
+                var errors = '';
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        errors += '{{ error }}\n';
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    errors += '{{ error }}\n';
+                {% endfor %}
+
+                Swal.fire({
+                    title: 'Error!',
+                    text: errors,
+                    icon: 'error',
+                })
+                $btn_submit.innerHTML = `<i class="fas fa-sign-in-alt"></i> <b>Iniciar Sesión</b>`
+                $btn_submit.disabled = false;
+            {% endif %}
+
+            $form_submit.addEventListener('submit', (e) => {
+                $btn_submit.innerHTML = ` <span class="spinner-border spinner-border-sm"
+                                            role="status" aria-hidden="true"></span>
+                                            Procesando...`;
+                $btn_submit.disabled = true;
+
+            });
+        </script>
+
+    </div>
+{% endblock %}
+

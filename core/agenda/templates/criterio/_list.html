@@ -1,0 +1,158 @@
+{% extends 'list.html' %}
+{% load static %}
+{% block head_list %}
+    {#     <script src="{% static 'term/js/list.js' %}"></script>#}
+{% endblock %}
+
+{% block table %}
+    <div class="row">
+        <div class="col-md-4  col-sm-12 col-xs-12">
+            <div class="accordion" id="accordionPifax">
+                {% for i in for_loop %}
+                    <div class="card border-primary" id="headingP{{ i }}">
+                        <div class="card-header text-white bg-primary border-primary">
+                            <a class="btn btn-link btn-block text-left" data-toggle="collapse"
+                               data-target="#collapseP{{ i }}"
+                               aria-expanded="true" aria-controls="collapseP{{ i }}">
+                                PIFAX {{ i }} </a>
+                        </div>
+                        <div id="collapseP{{ i }}" class="collapse" aria-labelledby="headingP{{ i }}"
+                             data-parent="#accordionPifax">
+                            <div class="card-body">
+                                <h5 class="card-title">Primary card title</h5>
+                                <table class="table table-bordered table-sm" style="font-size: 10px;">
+                                    <thead>
+                                    <tr>
+                                        <th>Hora</th>
+                                        <th>tipo Aud.</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for h in horas %}
+                                        <tr>
+                                            <th>{{ h }}</th>
+                                            <td>{{ h }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                                <p class="card-text"></p>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-muted">Last updated 3 mins ago</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-4  col-sm-12 col-xs-12">
+            <div class="accordion" id="accordionContenciosa">
+                {% for i in for_loop %}
+                    <div class="card border-dark" id="headingC{{ i }}">
+                        <div class="card-header text-white bg-dark border-dark">
+                            <a class="btn btn-link btn-block text-left" data-toggle="collapse"
+                               data-target="#collapseC{{ i }}"
+                               aria-expanded="true" aria-controls="collapseC{{ i }}">
+                                Contencioso {{ i }} </a>
+                        </div>
+                        <div id="collapseC{{ i }}" class="collapse" aria-labelledby="headingC{{ i }}"
+                             data-parent="#accordionContenciosa">
+                            <div class="card-body">
+                                <h5 class="card-title">Primary card title</h5>
+                                <table class="table table-bordered table-sm" style="font-size: 10px;">
+                                    <thead>
+                                    <tr>
+                                        <th>Hora</th>
+                                        <th>tipo Aud.</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for h in horas %}
+                                        <tr>
+                                            <th>{{ h }}</th>
+                                            <td>{{ h }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                                <p class="card-text"></p>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-muted">Last updated 3 mins ago</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-4  col-sm-12 col-xs-12">
+            <div class="accordion" id="accordionHibrido">
+                {% for i in for_loop %}
+                    <div class="card border-success" id="headingH{{ i }}">
+                        <div class="card-header text-white bg-success border-success">
+                            <a class="btn btn-link btn-block text-left" data-toggle="collapse"
+                               data-target="#collapseH{{ i }}"
+                               aria-expanded="true" aria-controls="collapseH{{ i }}">
+                                Híbrido {{ i }} </a>
+                        </div>
+                        <div id="collapseH{{ i }}" class="collapse" aria-labelledby="headingH{{ i }}"
+                             data-parent="#accordionHibrido">
+                            <div class="card-body">
+                                <h5 class="card-title">Primary card title</h5>
+                                <table class="table table-success table-bordered table-sm" style="font-size: 10px;">
+                                    <thead>
+                                    <tr>
+                                        <th>Hora</th>
+                                        <th>tipo Aud.</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for h in horas %}
+                                        <tr>
+                                            <th>{{ h }}</th>
+                                            <td>{{ h }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                                <p class="card-text"></p>
+                            </div>
+                            <div class="card-footer">
+                                <small class="text-muted">Last updated 3 mins ago</small>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+
+
+
+{% endblock %}
+{% block buttons_list %}
+    <div class="d-flex justify-content-between">
+        <a href="{{ create_url }}PIFAX/" class="btn btn-outline-primary btn-flat ">
+            <i class="fas fa-plus"></i> Agregar Criterio PIFAX
+        </a>
+
+        <a href="{{ create_url }}contenciosa/" class="btn btn-outline-secondary btn-flat ">
+            <i class="fas fa-plus"></i> Agregar Criterio Contenciosa
+        </a>
+
+        <a href="{{ create_url }}hibrido/" class="btn btn-outline-success btn-flat ">
+            <i class="fas fa-plus"></i> Agregar Criterio Híbrido
+        </a>
+    </div>
+
+
+{% endblock %}
+
+
+{% block javascript %}
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'list2.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+
+{% block content %}
+    <form method="post" action="." enctype="multipart/form-data">
+        <input type="hidden" name="action" value="{{ actionList }}">
+        {% csrf_token %}
+        <div class="card card-default">
+            <div class="card-header pb-1 pt-2">
+                <div class="d-flex justify-content-between">
+                    <h3 class="card-title text-bold {{ color_title }} ">
+                        <i class="{{ icon }}"></i>&nbsp;&nbsp;{{ title }}
+                    </h3>
+                    <div class="filtro">
+                        <div class="form-row align-items-center">
+                             <div class="d-flex justify-content-center align-items-center mx-1">
+                                <label class="form-label mx-1">{{ formfilter.filtroProveedor.label }}: </label>
+                                {{ formfilter.filtroProveedor }}
+                            </div>
+                            <div class="d-flex justify-content-center align-items-center mx-1">
+                                <label class="form-label mx-1">{{ formfilter.filtroEstado.label }}: </label>
+                                {{ formfilter.filtroEstado }}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table" id="data">
+                    <thead>
+                    <tr>
+                        <th scope="col" style="">ID</th>
+                        <th scope="col" style="">RIT</th>
+                        <th scope="col" style="">Ingresado el</th>
+                        <th scope="col" style="">Derivado el</th>
+                        <th scope="col" style="">Juez</th>
+                        <th scope="col" style="">Proveedor</th>
+                        <th scope="col" style="">C. T.</th>
+                        <th scope="col" style="">Prioridad</th>
+                        <th scope="col" style="">Estado</th>
+                        <th scope="col" style="">Fecha Estado</th>
+                        <th scope="col" style="width:5rem;"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer text-center">
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="d-flex flex-grow-1 justify-content-center">
+                        <a href="{{ list_url }}" class="btn btn-outline-success rounded-pill m-1">
+                            <i class="fas fa-sync-alt"></i> Actualizar
+                        </a>
+                        <button type="button" class="btn btn-primary rounded-pill m-1" data-toggle="modal"
+                                data-target="#modalForm">
+                            <i class="fas fa-plus"></i> Ingresar Causa
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <button type="submit" class="btn btn-outline-success rounded-pill m-1">
+                            <i class="fas fa-paper-plane"></i> Derivar causas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+{% endblock %}
+
+{% block modalForm %}
+
+{% endblock %}
+
+
+{% block javascript %}
+    <script>
+        let tipo_usuario = {{ usuario|safe }};
+
+    </script>
+    <script src="{% static 'proveedor/js/list.js' %}"></script>
+    <script>
+
+        $('#modal_form, form:first', ).on('submit', function (e) {
+            e.preventDefault();
+            let parameters = new FormData(this);
+            let title = 'Confirmación';
+            let content = '¿Estás seguro de Guardar la revisión de los plazos seleccionados?'
+            submit_with_ajax(window.location.pathname, title, content, parameters, function () {
+                location.href = '{{ list_url }}';
+            });
+        });
+    </script>
+{% endblock %}

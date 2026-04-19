@@ -1,0 +1,181 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="card">
+        <h5 class="card-header bg-info"><i class="{{ icon }}"></i> {{ title }}</h5>
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-center align-content-center">
+
+                <div class="col-sm-10">
+                    <div class="row">
+                        <h3 class="w-100 bg-secondary text-info border pl-4 pb-2 pt-2 mb-1"
+                            style="border-radius: 0 10px 10px 0;"> Datos de Ingreso</h3>
+                        <div class="col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="fas fa-user-graduate"></i> Consejer@
+                                Técnico</h6>
+                            <p class="text-justify m-2">
+                                {{ derivacion.user_ct.shortName }}
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="far fa-calendar-plus"></i> Fecha de ingreso</h6>
+                            <p class="text-justify m-2">
+                                {{ derivacion.fecha_creacion.date }}
+                            </p>
+                        </div>
+                        <div class=" col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="far fa-calendar-check"></i> Fecha de Aud o resol.</h6>
+                            <p class="text-justify m-2">
+                                {{ derivacion.fecha_documento }}
+                            </p>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i class="fas fa-barcode"></i>
+                                RIT</h6>
+                            <p class="text-justify text-bold m-2">
+                                {{ derivacion.rit }}
+                            </p>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i class="fas fa-child"></i>
+                                N.N.A.</h6>
+                            <p class="text-justify m-2">
+                                {{ derivacion.nna }}
+                            </p>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <h3 class="w-100 bg-secondary text-info border pl-4 pb-2 pt-2 mb-1 mt-3"
+                            style="border-radius: 0 10px 10px 0;">Datos de derivación</h3>
+
+                        <div class="col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="fas fa-project-diagram"></i> Línea de Acción</h6>
+                            <p class="text-justify m-2">
+                                {{ derivacion.get_linea_accion_display }}
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="fas fa-hospital-user"></i> Tipo de Programa</h6>
+                            <p class="text-justify m-2">
+                                {% if derivacion.get_tipo_programa_display != None %}
+                                    {{ derivacion.get_tipo_programa_display }}
+                                {% else %}
+                                    <em>No aplica</em>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i class="far fa-building"></i>
+                                Institución sugerida</h6>
+                            <p class="text-justify m-2">
+                                {% if derivacion.sugerencia != None %}
+                                    {{ derivacion.sugerencia }}
+                                {% else %}
+                                    <em>No se indica</em>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i class="fas fa-list-ol"></i>
+                                Complejidad</h6>
+                            <p class="text-justify m-2">
+                                {{ derivacion.get_complejidad_display }}
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="far fa-calendar-alt"></i> Plazo de Intervención</h6>
+                            <p class="text-justify m-2">
+                                {{ derivacion.plazo_intervencion }}
+                                {% if derivacion.plazo_intervencion == 1 %}
+                                    mes
+                                {% else %}
+                                    meses
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="fas fa-calendar-week"></i> Remisión de Informes</h6>
+                            <p class="text-justify m-2">
+                                {{ derivacion.plazo_informe }}
+                                {% if derivacion.plazo_informe == 1 %}
+                                    mes
+                                {% else %}
+                                    meses
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="fas fa-crosshairs"></i>
+                                Objetivos de la medidas</h6>
+                            <p class="text-justify m-2">
+                                {% if derivacion.objetivos_medida != '' %}
+                                    {{ derivacion.objetivos_medida }}
+                                {% else %}
+                                    <em>No se indican</em>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i class="far fa-list-alt"></i>
+                                Causales de derivación</h6>
+                            <p class="text-justify m-2">
+                            <ul style="font-size: 14px;">
+                                {% for causa in  derivacion.causales.all %}
+                                    <li>{{ causa }}</li>
+                                {% endfor %}
+                            </ul>
+                            </p>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i class="fas fa-list"></i>
+                                Derechos vulnerados</h6>
+                            <p class="text-justify m-2">
+                            <ul style="font-size: 14px;">
+                                {% for vulneracion in  derivacion.derechos_vulnerados.all %}
+                                    <li>{{ vulneracion }}</li>
+                                {% endfor %}
+                            </ul>
+                            </p>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i class="fas fa-tasks"></i>
+                                Objetivos Individuales</h6>
+                            <p class="text-justify m-2">
+                            <ul style="font-size: 14px;">
+                                {% for objetivos in  derivacion.objetivos_generales.all %}
+                                    <li>{{ objetivos }}</li>
+                                {% endfor %}
+                            </ul>
+                            </p>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12 mt-3">
+                            <h6 class="border-bottom w-75 pb-2 text-bold text-secondary"><i
+                                    class="fas fa-clipboard-list"></i> Condiciones Individuales</h6>
+                            <p class="text-justify m-2">
+                                {% if derivacion.condiciones_individuales.count > 0 %}
+                                    <ul style="font-size: 14px;">
+                                        {% for derechos in  derivacion.condiciones_individuales.all %}
+                                            <li>{{ derechos }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <p class="text-justify m-2"><em>No se indican</em></p>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

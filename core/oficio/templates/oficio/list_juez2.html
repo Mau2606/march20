@@ -1,0 +1,105 @@
+{% extends 'list.html' %}
+{% load static %}
+{% block head_list %}
+
+    <link rel="stylesheet"
+          href="{% static 'lib/adminlte-3.1.0/plugins/bootstrap-switch/css/bootstrap4/bootstrap-switch.min.css' %}">
+    <script src="{% static 'lib/adminlte-3.1.0/plugins/bootstrap-switch/js/bootstrap-switch.min.js' %}"></script>
+
+{% endblock %}
+
+
+{% block columns %}
+    <tr>
+        <th scope="col" class="hidden"><i class="fas fa-sort-numeric-up-alt"></i> ID</th>
+        <th scope="col"><i class="fas fa-user-graduate"></i> Juez</th>
+        <th scope="col"><i class="fas fa-toggle-on"></i> Activo</th>
+        <th scope="col"><i class="fas fa-user-tie"></i> Actualizado por</th>
+        <th scope="col"><i class="far fa-calendar-check"></i> Actualizado el</th>
+
+        <th scope="col">Acciones</th>
+    </tr>
+{% endblock %}
+
+{% block rows %}
+
+
+{% endblock %}
+
+{% block buttons_list %}
+    <a href="{{ list_url }}" class="btn btn-primary btn-flat btnTest" data-toggle="modal" data-target="#add_edit_juez">
+        <i class="fas fa-plus"></i> Agregar Juez
+    </a>
+    <a href="{{ list_url }}" class="btn btn-success btn-flat btnTest">
+        <i class="fas fa-sync-alt"></i> Actualizar
+    </a>
+{% endblock %}
+
+{% block javascript %}
+    <!-- Modal -->
+    <div class="modal fade" id="add_edit_juez" data-backdrop="static" data-keyboard="false" tabindex="-1"
+         aria-labelledby="add_edit_juezLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form method="post" action="." id="form_juez" enctype="multipart/form-data">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" id="action" value="{{ action_juez }}">
+                        <h5 class="modal-title text-success text-bold" id="add_edit_juezLabel"><i
+                                class="fas fa-user-graduate"></i> <span>Agregar Juez</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="col-form-label">{{ form_juez.nombres.label }}:</label>
+                            {{ form_juez.nombres }}
+                            <!--<small class="form-text text-muted"></small>-->
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label">{{ form_juez.apellido1.label }}:</label>
+                            {{ form_juez.apellido1 }}
+                            <!--<small class="form-text text-muted"></small>-->
+                        </div>
+                        <div class="form-group">
+                            <label class="col-form-label">{{ form_juez.apellido2.label }}:</label>
+                            {{ form_juez.apellido2 }}
+                            <!--<small class="form-text text-muted"></small>-->
+                        </div>
+                        <div class="form-group" id="div_activo">
+                            <div class="custom-control custom-switch">
+                                {{ form_juez.activo }}
+                                <label class="custom-control-label" id="lbl_activo"
+                                       for="id_activo">{{ form_juez.activo.label }}:</label>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <script src="{% static 'oficio/js/list_juez2.js' %}"></script>
+
+    <script>
+
+        $('#form_juez').on('submit', function (e) {
+            e.preventDefault();
+            let parameters = new FormData(this);
+            title = 'Confirmación';
+            content = '¿Estás seguro de realizar la siguiente acción?'
+            submit_with_ajax(url, title, content, parameters, function () {
+                location.href = '{{ list_url }}';
+            });
+        });
+    </script>
+
+{% endblock %}

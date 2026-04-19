@@ -1,0 +1,18 @@
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* pone en rojo los feriados y fin de semana*/
+.daterangepicker td.disabled, .daterangepicker option.disabled {
+    color: #f00 !important;
+    font-weight: bolder;
+    cursor: not-allowed;
+    text-decoration: none !important;
+}
